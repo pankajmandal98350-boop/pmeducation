@@ -65,7 +65,21 @@
         <input type="text" id="materialLink" placeholder="Link">
         <button onclick="uploadMaterial()">Upload Material</button>
     </div>
+<!-- 6. Home Screen Notice (Single Ticker) -->
+<div class="box">
+  <h2>📢 Update Home Notice</h2>
+  <input type="text" id="noticeInput" placeholder="Enter notice text...">
+  <button onclick="updateNotice()">Update Notice</button>
+</div>
 
+<!-- 7. Add News & Updates (All History) -->
+<div class="box">
+  <h2>📰 Add News to App</h2>
+  <input type="text" id="newsTitle" placeholder="News Title / Heading">
+  <input type="text" id="newsDesc" placeholder="News Description / Details">
+  <button onclick="addNewsItem()">Post News</button>
+</div>
+    
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyBjmLUMLS2B4ZhRoxhM2QnHClBvLDqtSbc",
@@ -128,6 +142,50 @@
             const link = document.getElementById('testLink').value;
             db.ref(type).push({ title: name, url: link }).then(() => alert("Success!"));
         }
+        // Home Notice Update Function
+function updateNotice() {
+  const text = document.getElementById("noticeInput").value;
+  if (!text.trim()) {
+    alert("Notice khali nahi ho sakta!");
+    return;
+  }
+  db.ref("app_notice").set({
+    text: text,
+    time: Date.now()
+  }).then(() => {
+    alert("Home notice update ho gaya!");
+    document.getElementById("noticeInput").value = "";
+  }).catch(err => alert("Error: " + err.message));
+}
+
+// News List Add Function (push use kiya hai taaki purana delete na ho)
+function addNewsItem() {
+  const title = document.getElementById("newsTitle").value;
+  const desc = document.getElementById("newsDesc").value;
+  
+  if (!title.trim() || !desc.trim()) {
+    alert("Title aur Description dono bharein!");
+    return;
+  }
+
+  const today = new Date().toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+
+  db.ref("app_news").push({
+    title: title,
+    description: desc,
+    date: today,
+    timestamp: Date.now()
+  }).then(() => {
+    alert("News app me add ho gayi!");
+    document.getElementById("newsTitle").value = "";
+    document.getElementById("newsDesc").value = "";
+  }).catch(err => alert("Error: " + err.message));
+                                }
+        
         function uploadMaterial() {
             const type = document.getElementById('materialType').value;
             const title = document.getElementById('materialTitle').value;
