@@ -191,67 +191,78 @@
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
-        db.ref('app_news').on('value', snap => {
-            const val = snap.val();
-            document.getElementById('liveNotice').innerText = val ? (val.content || "No update available") : "No update available";
-        });
-        
+        db.ref('app_notice').on('value', snap => {
+    const val = snap.val();
+    document.getElementById('liveNotice').innerText = (val && val.text) ? val.text : (val || "Welcome to PM EDUCATION");
+});
         function openSection(path, title) {
-            document.getElementById('modalTitle').innerText = title;
-            const listContainer = document.getElementById('modalList');
-            listContainer.innerHTML = '<p style="text-align:center; color:#666;">Loading...</p>';
-            document.getElementById('contentModal').style.display = 'flex';
+  document.getElementById('modalTitle').innerText = title;
+  const listContainer = document.getElementById('modalList');
+  listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#888;">Loading...</p>';
+  document.getElementById('contentModal').style.display = 'block';
 
-            db.ref(path).once('value', snap => {
-                const data = snap.val();
-                listContainer.innerHTML = '';
-                if (!data) {
-                    listContainer.innerHTML = '<p style="text-align:center; color:#888; padding:20px 0;">Abhi koi content uplabdh nahi hai.</p>';
-                    return;
-                }
-                
-                Object.keys(data).forEach(key => {
-                    const item = data[key];
-                    if (item && item.title && item.url) {
-                        const row = document.createElement('div');
-                        row.className = 'item-row';
-                        
-                        const isPdfSection = ['pdf_notes', 'ebooks', 'syllabus'].includes(path);
-                        const clickAction = isPdfSection 
-                            ? `openProtectedPdf('${encodeURIComponent(item.url)}', '${encodeURIComponent(item.title)}')`
-                            : `window.open('${item.url}', '_blank')`;
-
-                        row.innerHTML = `
-                            <div class="item-title">${item.title}</div>
-                            <button class="item-btn" onclick="${clickAction}">Read Now</button>
-                        `;
-                        listContainer.appendChild(row);
-                    }
-                });
-            });
-        }
-
-        function openProtectedPdf(rawUrl, title) {
-            let url = decodeURIComponent(rawUrl);
-            const decodedTitle = decodeURIComponent(title);
-            if (url.includes('drive.google.com')) {
-                url = url.replace(/\/view.*$/, '/preview');
-            }
-            document.getElementById('pdfViewerTitle').innerText = decodedTitle;
-            document.getElementById('pdfFrame').src = url;
-            document.getElementById('pdfViewerScreen').style.display = 'flex';
-            closeModal();
-        }
-
-        function closePdfViewer() {
-            document.getElementById('pdfFrame').src = '';
-            document.getElementById('pdfViewerScreen').style.display = 'none';
-        }
-
-        function closeModal() {
-            document.getElementById('contentModal').style.display = 'none';
-        }
-    </script>
-</body>
-    </html>
+  db.ref(path).once('value', snap => {
+    const data = snap.val();
+    listContainer.innerHTML = '';
     
+    if (!data) {
+      listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#999;">No content available.</p>';
+      return;
+    }
+
+    Object.keys(data).reverse().forEach(key => {
+      const item = data[key];
+      if (!item) return;
+
+      const row = document.createElement('div');
+      row.className = 'item-row';
+
+      if (path === 'app_news') {
+        row.style.cssText = "background:#fff; border-radius:8px; padding:12px; margin-bottom:10px; border-left:4px solid #1976d2; box-shadow:0 1px 4px rgba(0,0,0,0.08); display:block; width:100%; box-sizing:border-box;";
+        row.innerHTML = `
+          <div style="font-size:11px; color:#888; margin-bottom:3px;">📅 ${item.date || ''}</div>
+          <div style="font-weight:bold; font-size:15px; color:#222; margin-bottom:5px;">${item.title || ''}</div>
+          <div style="font-size:13px; color:#555; line-height:1.4; white-space:pre-wrap;">${item.description || ''}</div>
+        `;
+      } else {
+        const itemLink = item.url || item.link || '';
+        const itemHeading = item.title || item.name || 'Untitled';
+        const isPdfSection = ['pdf_notes', 'ebooks', 'syllabus'].includes(path);
+        const clickAction = isPdfSection 
+          ? `openProtectedPdf('${encodeURIComponent(itemLink)}', '${encodeURIComponent(itemHeading)}')` 
+          : `window.open('${itemLink}', '_blank')`;
+
+        row.innerHTML = `
+          <div class="item-title">${itemHeading}</div>
+          <button class="item-btn" onclick="${clickAction}">Open</button>
+        `;
+      }
+
+      listContainer.appendChild(row);
+    });
+  });
+}
+
+function openProtectedPdf(rawUrl, title) {
+  let url = decodeURIComponent(rawUrl);
+  const decodedTitle = decodeURIComponent(title || 'Document');
+  if (url.includes('drive.google.com')) {
+    url = url.replace(/\/view.*$/, '/preview');
+  }
+  document.getElementById('pdfViewerTitle').innerText = decodedTitle;
+  document.getElementById('pdfFrame').src = url;
+  document.getElementById('pdfViewerScreen').style.display = 'flex';
+  closeModal();
+}
+
+function closePdfViewer() {
+  document.getElementById('pdfFrame').src = '';
+  document.getElementById('pdfViewerScreen').style.display = 'none';
+}
+
+function closeModal() {
+  document.getElementById('contentModal').style.display = 'none';
+}
+</script>
+</body>
+</html>
