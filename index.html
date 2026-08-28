@@ -121,33 +121,61 @@
     <b>📢 Notice:</b> <span id="liveNotice">Loading notice...</span>
   </div>
 
-  <!-- Class Selection Grid & Features -->
-  <div style="padding:10px 15px;">
-    <h3 style="color:#222; font-size:15px; margin:10px 0;">📚 Select Your Class / Goal</h3>
+    <!-- 1. AAPKA ORIGINAL GRID (Pahle Jaisa Exact) -->
+  <div class="grid">
+    <div class="card" onclick="openSection('paid_batches', 'Paid Batches')">
+      <div class="card-icon">💎</div>
+      <div class="card-title">Paid Batches</div>
+    </div>
+    <div class="card" onclick="openSection('free_courses', 'Free Courses')">
+      <div class="card-icon">🎁</div>
+      <div class="card-title">Free Courses</div>
+    </div>
+    <div class="card" onclick="openSection('paid_tests', 'Paid Test Series')">
+      <div class="card-icon">📝</div>
+      <div class="card-title">Paid Test Series</div>
+    </div>
+    <div class="card" onclick="openSection('ebooks', 'E-Books & Notes')">
+      <div class="card-icon">📚</div>
+      <div class="card-title">E-Books</div>
+    </div>
+    <div class="card" onclick="openSection('syllabus', 'Syllabus')">
+      <div class="card-icon">📋</div>
+      <div class="card-title">Syllabus</div>
+    </div>
+    <div class="card" onclick="openSection('model_papers', 'Model Papers & PYQ')">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">Model Papers</div>
+    </div>
+  </div>
+
+  <!-- 2. NAYA CLASS-WISE SECTION -->
+  <div style="padding: 10px 15px;">
+    <h3 style="color:#222; font-size:15px; margin: 15px 0 10px;">📚 Target Classes</h3>
     <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px;">
       
-      <div onclick="showClassMenu('class_9', 'Class 9th')" style="background:#e3f2fd; padding:15px; border-radius:10px; text-align:center; font-weight:bold; color:#1565c0; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+      <div onclick="showClassMenu('class_9', 'Class 9th')" style="background:#e3f2fd; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#1565c0; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         📘 Class 9th
       </div>
       
-      <div onclick="showClassMenu('class_10', 'Class 10th')" style="background:#fff3e0; padding:15px; border-radius:10px; text-align:center; font-weight:bold; color:#e65100; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+      <div onclick="showClassMenu('class_10', 'Class 10th')" style="background:#fff3e0; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#e65100; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         📙 Class 10th
       </div>
       
-      <div onclick="showClassMenu('class_11', 'Class 11th')" style="background:#e8f5e9; padding:15px; border-radius:10px; text-align:center; font-weight:bold; color:#2e7d32; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+      <div onclick="showClassMenu('class_11', 'Class 11th')" style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#2e7d32; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         📗 Class 11th
       </div>
       
-      <div onclick="showClassMenu('class_12', 'Class 12th')" style="background:#fce4ec; padding:15px; border-radius:10px; text-align:center; font-weight:bold; color:#c2185b; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+      <div onclick="showClassMenu('class_12', 'Class 12th')" style="background:#fce4ec; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#c2185b; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         📕 Class 12th
       </div>
       
-      <div onclick="showClassMenu('govt_job', 'Govt Job Preparation')" style="background:#ede7f6; padding:15px; border-radius:10px; text-align:center; font-weight:bold; color:#512da8; cursor:pointer; grid-column:span 2; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+      <div onclick="showClassMenu('govt_job', 'Govt Job Preparation')" style="background:#ede7f6; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#512da8; cursor:pointer; grid-column:span 2; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         🎯 Govt Job Preparation
       </div>
     </div>
 
-    <!-- Quick Utility Buttons: Bookmarks & Offline Downloads -->
+    <!-- 3. BOOKMARKS & OFFLINE DOWNLOADS -->
     <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-top:12px;">
       <div onclick="openBookmarks()" style="background:#fff8e1; border:1px solid #ffe082; padding:10px; border-radius:8px; text-align:center; font-weight:bold; font-size:13px; color:#f57f17; cursor:pointer;">
         ⭐ Saved Notes
@@ -158,8 +186,8 @@
     </div>
   </div>
 
-  <!-- Floating WhatsApp Doubt Button -->
-  <a href="https://wa.me/+919835033892?text=Hello%20Sir,%20mujhe%20ek%20doubt%20hai." target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:#fff; border-radius:50%; width:50px; height:50px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,0.3); text-decoration:none; font-size:26px; z-index:9999;">
+  <!-- 4. FLOATING WHATSAPP DOUBT BUTTON -->
+  <a href="https://wa.me/919835033892?text=Hello%20Pankaj%20Sir,%20mujhe%20ek%20doubt%20hai." target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:#fff; border-radius:50%; width:50px; height:50px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,0.3); text-decoration:none; font-size:26px; z-index:9999;">
     💬
   </a>
 
