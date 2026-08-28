@@ -79,7 +79,34 @@
   <input type="text" id="newsDesc" placeholder="News Description / Details">
   <button onclick="addNewsItem()">Post News</button>
 </div>
-    
+   <!-- Upload Class Material Box -->
+<div class="box" style="background:#fff; padding:15px; border-radius:8px; margin-bottom:20px; box-shadow:0 1px 4px rgba(0,0,0,0.1);">
+  <h2 style="font-size:18px; margin-bottom:12px; color:#1976d2;">📚 Upload Class Study Material / Notes</h2>
+  
+  <label style="font-size:12px; font-weight:bold; color:#444;">Select Target Class:</label>
+  <select id="admClass" style="width:100%; padding:10px; margin:5px 0 12px; border-radius:5px; border:1px solid #ccc;">
+    <option value="class_9">Class 9th</option>
+    <option value="class_10">Class 10th</option>
+    <option value="class_11">Class 11th</option>
+    <option value="class_12">Class 12th</option>
+    <option value="govt_job">Govt Job Preparation</option>
+  </select>
+
+  <label style="font-size:12px; font-weight:bold; color:#444;">Select Section / Category:</label>
+  <select id="admCategory" style="width:100%; padding:10px; margin:5px 0 12px; border-radius:5px; border:1px solid #ccc;">
+    <option value="notes">📖 Full Chapter Notes</option>
+    <option value="formula">⚡ Formula Book & Quick Revision</option>
+    <option value="tests">📝 Test Series / Quiz</option>
+    <option value="pyq">🎯 Model Papers & PYQ</option>
+  </select>
+
+  <input type="text" id="admTitle" placeholder="Chapter / Material Name (e.g. A Thing of Beauty)" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+  <input type="text" id="admLink" placeholder="Google Drive / PDF Link" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+  <input type="text" id="admPrice" placeholder="Price (Free ya ₹49, ₹99 etc.)" style="width:100%; padding:10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
+  
+  <button onclick="uploadStudyMaterial()" style="width:100%; background:#1976d2; color:#fff; border:none; padding:12px; border-radius:6px; font-weight:bold; font-size:14px; cursor:pointer;">Upload Material</button>
+</div>
+ 
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyBjmLUMLS2B4ZhRoxhM2QnHClBvLDqtSbc",
@@ -186,12 +213,37 @@ function addNewsItem() {
   }).catch(err => alert("Error: " + err.message));
                                 }
         
-        function uploadMaterial() {
-            const type = document.getElementById('materialType').value;
-            const title = document.getElementById('materialTitle').value;
-            const link = document.getElementById('materialLink').value;
-            db.ref(type).push({ title: title, url: link }).then(() => alert("Success!"));
-        }
-    </script>
+        function uploadStudyMaterial() {
+  const targetClass = document.getElementById("admClass").value;
+  const category = document.getElementById("admCategory").value;
+  const title = document.getElementById("admTitle").value;
+  const link = document.getElementById("admLink").value;
+  const price = document.getElementById("admPrice").value || "Free";
+
+  if (!title.trim() || !link.trim()) {
+    alert("Kripya Title aur Link dono bharein!");
+    return;
+  }
+
+  const today = new Date().toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+
+  db.ref(`materials/${targetClass}/${category}`).push({
+    title: title,
+    link: link,
+    price: price,
+    date: today,
+    timestamp: Date.now()
+  }).then(() => {
+    alert("Material successfully upload ho gaya!");
+    document.getElementById("admTitle").value = "";
+    document.getElementById("admLink").value = "";
+    document.getElementById("admPrice").value = "";
+  }).catch(err => alert("Error: " + err.message));
+}
+</script>
 </body>
 </html>
