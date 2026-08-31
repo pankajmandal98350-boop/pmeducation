@@ -185,7 +185,10 @@
       </div>
     </div>
   </div>
-
+<!-- Dynamic Live Thumbnails / Batch Cards Section -->
+<div id="dynamicCardsSection" style="padding: 10px 15px;">
+  <div id="cardsListContainer" style="display: flex; flex-direction: column; gap: 14px;"></div>
+</div>
   <!-- 4. FLOATING WHATSAPP DOUBT BUTTON -->
   <a href="https://wa.me/919835033892?text=Hello%20Pankaj%20Sir,%20mujhe%20ek%20doubt%20hai." target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:#fff; border-radius:50%; width:50px; height:50px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,0.3); text-decoration:none; font-size:26px; z-index:9999;">
     💬
@@ -564,6 +567,54 @@ function toggleBookmark(itemStr) {
   from { opacity: 0; bottom: 60px; }
   to { opacity: 1; bottom: 80px; }
 }
+// Firebase Realtime Listener for Dynamic Cards & Thumbnails
+db.ref('app_dynamic_cards').on('value', snapshot => {
+  const container = document.getElementById('cardsListContainer');
+  if (!container) return;
+  
+  container.innerHTML = '';
+  const data = snapshot.val();
+
+  if (!data) return;
+
+  Object.keys(data).forEach(key => {
+    const item = data[key];
+    
+    // Dynamic Card Structure
+    const cardHtml = `
+      <div onclick="handleCardClick('${item.actionType}', '${encodeURIComponent(item.target)}', '${encodeURIComponent(item.title)}')" 
+           style="background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.2s;">
+        <img src="${item.imageUrl}" alt="${item.title}" style="width: 100%; height: auto; max-height: 180px; object-fit: cover; display: block;" onerror="this.style.display='none'">
+        <div style="padding: 10px 12px; font-weight: bold; font-size: 14px; color: #333; display: flex; justify-content: space-between; align-items: center;">
+          <span>${item.title}</span>
+          <span style="color: #1976d2; font-size: 12px;">Open ➔</span>
+        </div>
+      </div>
+    `;
+    container.innerHTML += cardHtml;
+  });
+});
+
+// Touch / Click Router
+function handleCardClick(actionType, encodedTarget, encodedTitle) {
+  const target = decodeURIComponent(encodedTarget);
+  const title = decodeURIComponent(encodedTitle);
+
+  if (actionType === 'pdf') {
+    // Direct in-app protected PDF Viewer open hoga
+    openProtectedPdf(encodeURIComponent(target), encodeURIComponent(title));
+  } else if (actionType === 'class') {
+    // Class folder / category modal open karein
+    if (typeof showClassMenu === "function") {
+      showClassMenu(target, title);
+    }
+  } else if (actionType === 'youtube' || actionType === 'url') {
+    // External link ya YouTube video open karein
+    window.open(target, '_blank');
+  }
+
+    }
+</script>
 </style>
 </body>
 </html>
