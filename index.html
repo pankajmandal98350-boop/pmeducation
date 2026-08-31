@@ -287,6 +287,55 @@
     const val = snap.val();
     document.getElementById('liveNotice').innerText = (val && val.text) ? val.text : (val || "Welcome to PM EDUCATION");
 });
+        // Subject Filter Global State
+let currentSelectedSubject = 'all';
+
+// Subject Filter Bar Generator
+function renderSubjectBar(path) {
+  const isSenior = (path.includes('class_11') || path.includes('class_12'));
+  
+  const subjects = isSenior ? [
+    { id: 'all', name: 'Sabhi (All)' },
+    { id: 'physics', name: '⚡ Physics' },
+    { id: 'chemistry', name: '🧪 Chemistry' },
+    { id: 'biology', name: '🧬 Biology' },
+    { id: 'maths_11_12', name: '📐 Maths' },
+    { id: 'english_core', name: '🔤 English' },
+    { id: 'hindi_core', name: '📖 Hindi' },
+    { id: 'accountancy', name: '📊 Commerce' },
+    { id: 'economics', name: '📈 Economics' },
+    { id: 'history_geo', name: '🏛️ Arts' }
+  ] : [
+    { id: 'all', name: 'Sabhi (All)' },
+    { id: 'maths', name: '📐 Maths' },
+    { id: 'science', name: '🔬 Science' },
+    { id: 'social_science', name: '🌍 SST' },
+    { id: 'hindi', name: '📖 Hindi' },
+    { id: 'english', name: '🔤 English' },
+    { id: 'sanskrit', name: '📜 Sanskrit' },
+    { id: 'computer', name: '💻 Computer' }
+  ];
+
+  let bar = '<div style="display:flex; gap:8px; overflow-x:auto; padding:6px 0 12px; -webkit-overflow-scrolling:touch;">';
+  subjects.forEach(sub => {
+    const isActive = (currentSelectedSubject === sub.id);
+    const bg = isActive ? '#1976d2' : '#eef2f6';
+    const color = isActive ? '#ffffff' : '#333333';
+    bar += `
+      <button onclick="filterSubject('${sub.id}', '${path}')" style="white-space:nowrap; padding:6px 14px; border-radius:20px; border:none; background:${bg}; color:${color}; font-size:12px; font-weight:bold; cursor:pointer;">
+        ${sub.name}
+      </button>
+    `;
+  });
+  bar += '</div><div id="subjectFilteredItems"></div>';
+  return bar;
+}
+
+function filterSubject(subId, path) {
+  currentSelectedSubject = subId;
+  const title = document.getElementById('modalTitle').innerText;
+  openSection(path, title);
+        }
         function openSection(path, title) {
   document.getElementById('modalTitle').innerText = title;
   const listContainer = document.getElementById('modalList');
@@ -305,7 +354,9 @@
     Object.keys(data).reverse().forEach(key => {
       const item = data[key];
       if (!item) return;
-
+      if (currentSelectedSubject !== 'all' && item.subject && item.subject !== currentSelectedSubject) {
+        return;
+      }
       const row = document.createElement('div');
       row.className = 'item-row';
 
