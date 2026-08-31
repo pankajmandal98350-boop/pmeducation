@@ -405,64 +405,132 @@ function closePdfViewer() {
 function closeModal() {
   document.getElementById('contentModal').style.display = 'none';
 }
+// Global State for Class & Subject Filter
+let currentActiveTargetClass = '';
+let currentActiveCatKey = '';
+let currentActiveCatTitle = '';
+let currentSelectedSubject = 'all';
+
+// Subject Buttons Generator
+function getSubjectBar(classKey) {
+  const isSenior = (classKey === 'class_11' || classKey === 'class_12');
+  
+  const subjects = isSenior ? [
+    { id: 'all', name: 'Sabhi (All)' },
+    { id: 'physics', name: '⚡ Physics' },
+    { id: 'chemistry', name: '🧪 Chemistry' },
+    { id: 'biology', name: '🧬 Biology' },
+    { id: 'maths_11_12', name: '📐 Maths' },
+    { id: 'english_core', name: '🔤 English' },
+    { id: 'hindi_core', name: '📖 Hindi' },
+    { id: 'accountancy', name: '📊 Commerce' },
+    { id: 'economics', name: '📈 Economics' },
+    { id: 'history_geo', name: '🏛️ Arts' }
+  ] : [
+    { id: 'all', name: 'Sabhi (All)' },
+    { id: 'maths', name: '📐 Maths' },
+    { id: 'science', name: '🔬 Science' },
+    { id: 'social_science', name: '🌍 SST' },
+    { id: 'hindi', name: '📖 Hindi' },
+    { id: 'english', name: '🔤 English' },
+    { id: 'sanskrit', name: '📜 Sanskrit' },
+    { id: 'computer', name: '💻 Computer' }
+  ];
+
+  let bar = '<div style="display:flex; gap:8px; overflow-x:auto; padding:6px 0 12px; margin-bottom:8px; -webkit-overflow-scrolling:touch;">';
+  subjects.forEach(sub => {
+    const isActive = (currentSelectedSubject === sub.id);
+    const bg = isActive ? '#1976d2' : '#f0f2f5';
+    const color = isActive ? '#ffffff' : '#333333';
+    bar += `
+      <button onclick="applySubjectFilter('${sub.id}')" style="white-space:nowrap; padding:6px 14px; border-radius:18px; border:none; background:${bg}; color:${color}; font-size:12px; font-weight:bold; cursor:pointer;">
+        ${sub.name}
+      </button>
+    `;
+  });
+  bar += '</div>';
+  return bar;
+}
+
+function applySubjectFilter(subId) {
+  currentSelectedSubject = subId;
+  loadMaterialList(currentActiveTargetClass, currentActiveCatKey, currentActiveCatTitle);
+}
+
 // 1. Class Submenu (Notes, Formula Book, Tests, PYQ)
 function showClassMenu(classKey, className) {
+  currentActiveTargetClass = classKey;
+  currentSelectedSubject = 'all';
+
   document.getElementById('modalTitle').innerText = className;
   const listContainer = document.getElementById('modalList');
   document.getElementById('contentModal').style.display = 'block';
 
   listContainer.innerHTML = `
     <div style="display:flex; flex-direction:column; gap:10px; padding:10px 0;">
-      <button onclick="loadMaterialList('${classKey}', 'notes', '${className} Notes')" style="padding:12px; text-align:left; font-size:14px; background:#1976d2; color:#fff; border:none; border-radius:6px; cursor:pointer;">📖 Chapter Notes</button>
-      <button onclick="loadMaterialList('${classKey}', 'formula', '${className} Formula Book')" style="padding:12px; text-align:left; font-size:14px; background:#388e3c; color:#fff; border:none; border-radius:6px; cursor:pointer;">⚡ Formula Book & Quick Revision</button>
-      <button onclick="loadMaterialList('${classKey}', 'tests', '${className} Tests')" style="padding:12px; text-align:left; font-size:14px; background:#f57c00; color:#fff; border:none; border-radius:6px; cursor:pointer;">📝 Test Series & Quiz</button>
-      <button onclick="loadMaterialList('${classKey}', 'pyq', '${className} Model Papers')" style="padding:12px; text-align:left; font-size:14px; background:#7b1fa2; color:#fff; border:none; border-radius:6px; cursor:pointer;">🎯 Model Papers & PYQ</button>
+      <button onclick="loadMaterialList('${classKey}', 'notes', '${className} - Notes')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">📖 Full Chapter Notes</button>
+      <button onclick="loadMaterialList('${classKey}', 'formula', '${className} - Formula')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">⚡ Formula Books</button>
+      <button onclick="loadMaterialList('${classKey}', 'tests', '${className} - Test Series')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">📝 Test Series</button>
+      <button onclick="loadMaterialList('${classKey}', 'pyq', '${className} - Model Papers')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">🎯 Model / PYQ Papers</button>
     </div>
   `;
 }
 
-// 2. Material List Renderer (Price, In-App Download, Bookmark, Read)
-function loadMaterialList(classKey, category, title) {
-  document.getElementById('modalTitle').innerText = title;
+// 2. Material List Renderer (Subject Filter + Cards)
+function loadMaterialList(classKey, category, categoryTitle) {
+  currentActiveTargetClass = classKey;
+  currentActiveCatKey = category;
+  currentActiveCatTitle = categoryTitle;
+
+  document.getElementById('modalTitle').innerText = categoryTitle;
   const listContainer = document.getElementById('modalList');
-  listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#888;">Loading...</p>';
+  listContainer.innerHTML = getSubjectBar(classKey) + '<div id="classItemsContainer"><p style="text-align:center; padding:15px; color:#888;">Loading...</p></div>';
 
   db.ref(`materials/${classKey}/${category}`).once('value', snap => {
+    const itemsDiv = document.getElementById('classItemsContainer');
+    itemsDiv.innerHTML = '';
     const data = snap.val();
-    listContainer.innerHTML = '';
 
     if (!data) {
-      listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#999;">Abhi koi material upload nahi hua hai.</p>';
+      itemsDiv.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">Koi content uplabdh nahi hai.</p>';
       return;
     }
 
+    let found = 0;
     Object.keys(data).reverse().forEach(key => {
       const item = data[key];
-      const isPaid = item.price && item.price.toLowerCase() !== 'free' && item.price !== '0';
+      if (!item) return;
 
+      // Subject Filter Check
+      if (currentSelectedSubject !== 'all' && item.subject && item.subject !== currentSelectedSubject) {
+        return;
+      }
+
+      found++;
+      const isPaid = item.price && item.price !== '0' && item.price !== 'Free';
       const card = document.createElement('div');
-      card.style.cssText = "background:#fff; border-radius:8px; padding:12px; margin-bottom:10px; border:1px solid #e0e0e0; box-shadow:0 1px 3px rgba(0,0,0,0.06);";
+      card.style.cssText = "background:#fff; border:1px solid #eee; border-radius:12px; padding:15px; margin-bottom:12px; box-shadow:0 2px 5px rgba(0,0,0,0.05);";
 
       card.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-          <div style="font-weight:bold; font-size:14px; color:#222; flex:1;">${item.title}</div>
-          <span style="font-size:11px; font-weight:bold; padding:3px 8px; border-radius:4px; ${isPaid ? 'background:#ffebee; color:#c62828;' : 'background:#e8f5e9; color:#2e7d32;'}">
+          <div style="font-weight:bold; font-size:15px; color:#222;">${item.title}</div>
+          <span style="font-size:11px; font-weight:bold; background:${isPaid ? '#fff3e0' : '#e8f5e9'}; color:${isPaid ? '#e65100' : '#2e7d32'}; padding:3px 8px; border-radius:12px;">
             ${item.price || 'Free'}
           </span>
         </div>
-        
-        <div style="margin-top:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <div style="margin-top:10px; display:flex; gap:8px;">
           ${isPaid 
-            ? `<button onclick="buyNowPrompt('${item.title}', '${item.price}')" style="background:#d32f2f; color:#fff; border:none; padding:6px 12px; border-radius:5px; font-size:12px; font-weight:bold; cursor:pointer;">💳 Unlock (${item.price})</button>`
-            : `<button onclick="openProtectedPdf('${encodeURIComponent(item.link)}', '${encodeURIComponent(item.title)}')" style="background:#1976d2; color:#fff; border:none; padding:6px 12px; border-radius:5px; font-size:12px; cursor:pointer;">👁️ Read</button>
-               <button onclick="saveDocInApp('${item.title}', '${item.link}')" style="background:#e8f5e9; color:#2e7d32; border:1px solid #a5d6a7; padding:6px 10px; border-radius:5px; font-size:12px; cursor:pointer;">📥 Save in App</button>`
+            ? `<button onclick="buyNowPrompt('${item.title}', '${item.price}')" style="flex:1; background:#ff9800; color:#fff; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;">Unlock ₹${item.price}</button>` 
+            : `<button onclick="openProtectedPdf('${encodeURIComponent(item.link || item.url)}', '${encodeURIComponent(item.title)}')" style="flex:1; background:#1976d2; color:#fff; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;">Open PDF</button>`
           }
-          <button onclick="toggleBookmark('${encodeURIComponent(JSON.stringify(item))}')" style="margin-left:auto; background:none; border:none; font-size:16px; cursor:pointer;" title="Save Bookmark">⭐</button>
         </div>
       `;
-
-      listContainer.appendChild(card);
+      itemsDiv.appendChild(card);
     });
+
+    if (found === 0) {
+      itemsDiv.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">Is subject me koi material nahi mila.</p>';
+    }
   });
 }
 
