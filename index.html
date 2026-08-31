@@ -382,34 +382,11 @@ function filterSubject(subId, path) {
 
       listContainer.appendChild(row);
     });
-  });
-}
-
-function openProtectedPdf(rawUrl, title) {
-  let url = decodeURIComponent(rawUrl);
-  const decodedTitle = decodeURIComponent(title || 'Document');
-  if (url.includes('drive.google.com')) {
-    url = url.replace(/\/view.*$/, '/preview');
-  }
-  document.getElementById('pdfViewerTitle').innerText = decodedTitle;
-  document.getElementById('pdfFrame').src = url;
-  document.getElementById('pdfViewerScreen').style.display = 'flex';
-  closeModal();
-}
-
-function closePdfViewer() {
-  document.getElementById('pdfFrame').src = '';
-  document.getElementById('pdfViewerScreen').style.display = 'none';
-}
-
-function closeModal() {
-  document.getElementById('contentModal').style.display = 'none';
-}
-// Global State for Class & Subject Filter
-let currentActiveTargetClass = '';
-let currentActiveCatKey = '';
-let currentActiveCatTitle = '';
-let currentSelectedSubject = 'all';
+// Global State
+var currentActiveTargetClass = '';
+var currentActiveCatKey = '';
+var currentActiveCatTitle = '';
+var currentSelectedSubject = 'all';
 
 // Subject Buttons Generator
 function getSubjectBar(classKey) {
@@ -452,6 +429,60 @@ function getSubjectBar(classKey) {
   return bar;
 }
 
+function applySubjectFilter(subId) {
+  currentSelectedSubject = subId;
+  loadMaterialList(currentActiveTargetClass, currentActiveCatKey, currentActiveCatTitle);
+}
+
+function filterSubject(subId, path) {
+  currentSelectedSubject = subId;
+  const title = document.getElementById('modalTitle').innerText;
+  openSection(path, title);
+}
+
+function openSection(path, title) {
+  document.getElementById('modalTitle').innerText = title;
+  const listContainer = document.getElementById('modalList');
+  listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#888;">Loading...</p>';
+  document.getElementById('contentModal').style.display = 'block';
+
+  db.ref(path).once('value', snap => {
+    const data = snap.val();
+    listContainer.innerHTML = '';
+
+    if (!data) {
+      listContainer.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">No content available.</p>';
+      return;
+    }
+
+    Object.keys(data).reverse().forEach(key => {
+      const item = data[key];
+      if (!item) return;
+
+      if (path === 'app_news') {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.style.cssText = "background:#fff; border-radius:8px; padding:12px; margin-bottom:10px; border-left:4px solid #1976d2; box-shadow:0 2px 5px rgba(0,0,0,0.05);";
+        row.innerHTML = `
+          <div style="font-size:11px; color:#888; margin-bottom:3px;">📢 ${item.date || ''}</div>
+          <div style="font-weight:bold; font-size:15px; color:#222; margin-bottom:5px;">${item.title || ''}</div>
+          <div style="font-size:13px; color:#555; line-height:1.4; white-space:pre-wrap;">${item.description || ''}</div>
+        `;
+        listContainer.appendChild(row);
+      } else {
+        const itemLink = item.url || item.link || '';
+        const itemHeading = item.title || item.name || 'Untitled';
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <div class="item-title">${itemHeading}</div>
+          <button class="item-btn" onclick="openProtectedPdf('${encodeURIComponent(itemLink)}', '${encodeURIComponent(itemHeading)}')">Open</button>
+        `;
+        listContainer.appendChild(row);
+      }
+    });
+  });
+}
 function applySubjectFilter(subId) {
   currentSelectedSubject = subId;
   loadMaterialList(currentActiveTargetClass, currentActiveCatKey, currentActiveCatTitle);
