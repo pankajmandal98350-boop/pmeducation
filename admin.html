@@ -99,7 +99,36 @@
     <option value="tests">📝 Test Series / Quiz</option>
     <option value="pyq">🎯 Model Papers & PYQ</option>
   </select>
+<label style="font-size:12px; font-weight:bold; color:#444;">Select Subject / Vishay:</label>
+<select id="admSubject" style="width:100%; padding:10px; margin:6px 0 12px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box;">
+  <!-- Class 9th & 10th Subjects -->
+  <optgroup label="Class 9th & 10th">
+    <option value="maths">📐 Mathematics (Ganit)</option>
+    <option value="science">🔬 Science (Vigyan)</option>
+    <option value="social_science">🌍 Social Science (SST)</option>
+    <option value="hindi">📖 Hindi</option>
+    <option value="english">🔤 English</option>
+    <option value="sanskrit">📜 Sanskrit</option>
+    <option value="computer">💻 Computer</option>
+  </optgroup>
 
+  <!-- Class 11th & 12th Subjects -->
+  <optgroup label="Class 11th & 12th">
+    <option value="physics">⚡ Physics (Bhautiki)</option>
+    <option value="chemistry">🧪 Chemistry (Rasayan)</option>
+    <option value="biology">🧬 Biology (Jeev Vigyan)</option>
+    <option value="maths_11_12">📐 Mathematics (11th/12th)</option>
+    <option value="english_core">🔤 English Core/Elective</option>
+    <option value="hindi_core">📖 Hindi Core/Elective</option>
+    <option value="accountancy">📊 Accountancy / Commerce</option>
+    <option value="economics">📈 Economics</option>
+    <option value="history_geo">🏛️ History / Geography / Arts</option>
+  </optgroup>
+
+  <optgroup label="General / Other">
+    <option value="general">📁 General / Mixed</option>
+  </optgroup>
+    </select>
   <input type="text" id="admTitle" placeholder="Chapter / Material Name (e.g. A Thing of Beauty)" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
   <input type="text" id="admLink" placeholder="Google Drive / PDF Link" style="width:100%; padding:10px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
   <input type="text" id="admPrice" placeholder="Price (Free ya ₹49, ₹99 etc.)" style="width:100%; padding:10px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc; box-sizing:border-box;">
@@ -243,7 +272,7 @@ function addNewsItem() {
   const title = document.getElementById("admTitle").value;
   const link = document.getElementById("admLink").value;
   const price = document.getElementById("admPrice").value || "Free";
-
+const subject = document.getElementById("admSubject").value;
   if (!title.trim() || !link.trim()) {
     alert("Kripya Title aur Link dono bharein!");
     return;
@@ -259,6 +288,7 @@ function addNewsItem() {
     title: title,
     link: link,
     price: price,
+      subject: subject,
     date: today,
     timestamp: Date.now()
   }).then(() => {
