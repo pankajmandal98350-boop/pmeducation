@@ -106,7 +106,31 @@
   
   <button onclick="uploadStudyMaterial()" style="width:100%; background:#1976d2; color:#fff; border:none; padding:12px; border-radius:6px; font-weight:bold; font-size:14px; cursor:pointer;">Upload Material</button>
 </div>
- 
+ <!-- Dynamic Thumbnail / Batch Card Manager -->
+<div style="background:#fff; padding:18px; border-radius:12px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+  <h3 style="margin-top:0; color:#1976d2; font-size:16px;">🖼️ Add / Update Clickable Thumbnail & Cards</h3>
+  
+  <label style="font-size:12px; font-weight:bold; color:#444;">1. Card / Book Title:</label>
+  <input type="text" id="cardTitle" placeholder="e.g., Brahmastra Formula Book ya Class 10th Batch" style="width:100%; padding:10px; margin:6px 0 12px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box;">
+
+  <label style="font-size:12px; font-weight:bold; color:#444;">2. Thumbnail Image URL (Poster Photo Link):</label>
+  <input type="text" id="cardImageUrl" placeholder="https://... photo link" style="width:100%; padding:10px; margin:6px 0 12px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box;">
+
+  <label style="font-size:12px; font-weight:bold; color:#444;">3. Touch Karne Par Kya Open Ho?</label>
+  <select id="cardActionType" style="width:100%; padding:10px; margin:6px 0 12px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box;">
+    <option value="pdf">Direct PDF / Book Open Karein</option>
+    <option value="class">Class / Subject Folder Par Le Jayein</option>
+    <option value="youtube">YouTube Video / Playlist Open Karein</option>
+    <option value="url">External Link Open Karein</option>
+  </select>
+
+  <label style="font-size:12px; font-weight:bold; color:#444;">4. Target Link ya Folder ID:</label>
+  <input type="text" id="cardTarget" placeholder="Google Drive PDF Link, YouTube URL, ya class_10" style="width:100%; padding:10px; margin:6px 0 15px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box;">
+
+  <button onclick="publishDynamicCard()" style="background:#2e7d32; color:#fff; border:none; padding:12px; border-radius:6px; font-weight:bold; cursor:pointer; width:100%; font-size:14px;">
+    🚀 Publish to Student App
+  </button>
+</div>
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyBjmLUMLS2B4ZhRoxhM2QnHClBvLDqtSbc",
@@ -244,6 +268,36 @@ function addNewsItem() {
     document.getElementById("admPrice").value = "";
   }).catch(err => alert("Error: " + err.message));
 }
+    // Function to Save Dynamic Card/Thumbnail to Firebase Database
+function publishDynamicCard() {
+  const title = document.getElementById('cardTitle').value.trim();
+  const imageUrl = document.getElementById('cardImageUrl').value.trim();
+  const actionType = document.getElementById('cardActionType').value;
+  const target = document.getElementById('cardTarget').value.trim();
+
+  if (!imageUrl || !target) {
+    alert("⚠️ Kripya Thumbnail Image Link aur Target Link dono bharein!");
+    return;
+  }
+
+  const cardData = {
+    title: title || 'Special Resource',
+    imageUrl: imageUrl,
+    actionType: actionType, // 'pdf', 'class', 'youtube', 'url'
+    target: target,
+    timestamp: Date.now()
+  };
+
+  // Firebase Realtime Database mein save karein
+  db.ref('app_dynamic_cards').push(cardData)
+    .then(() => {
+      alert("✅ Thumbnail card successfully add ho gaya!");
+      document.getElementById('cardTitle').value = '';
+      document.getElementById('cardImageUrl').value = '';
+      document.getElementById('cardTarget').value = '';
+    })
+    .catch(err => alert("Error: " + err.message));
+}    
 </script>
 </body>
 </html>
