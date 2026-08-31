@@ -18,15 +18,14 @@
         .header-icons i { font-size: 18px; margin-left: 15px; cursor: pointer; }
 
         /* RWA Style Hero Banner Slider */
-        .slider-container { width: 100%; padding: 12px 15px 5px 15px; position: relative; }
+        .slider-container { width: 100%; padding: 12px 15px 5px 15px; position: relative; height: auto !important; min-height: auto !important; }
         .slider-wrapper { width: 100%; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.12); position: relative; }
         .slides { display: flex; transition: transform 0.5s ease-in-out; width: 100%; }
-        .slide { min-width: 100%; position: relative; }
-        .slide img { width: 100%; height: 160px; object-fit: cover; display: block; }
+        .slide { min-width: 100%; position: relative; height: auto !important; }
+        .slide img { width: 100% !important; height: auto !important; object-fit: contain !important; border-radius: 12px; display: block; }
         
-        /* Banner Gradient Text Cards (Default placeholder banners) */
+        /* Banner Cards */
         .banner-card { width: 100%; height: 150px; display: flex; flex-direction: column; justify-content: center; padding: 20px; color: white; box-sizing: border-box; }
-        .banner-1 { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
         .banner-2 { background: linear-gradient(135deg, #ff512f 0%, #dd2476 100%); }
         .banner-3 { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
         .banner-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
@@ -42,16 +41,14 @@
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 15px 15px 15px; }
         .card { background: white; padding: 16px 10px; border-radius: 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); color: #333; position: relative; font-size: 13px; font-weight: 600; cursor: pointer; }
         .card:active { transform: scale(0.97); }
-        .card i { font-size: 26px; margin-bottom: 8px; }
-        .badge { position: absolute; top: 8px; right: 8px; font-size: 9px; padding: 2px 6px; border-radius: 4px; color: white; font-weight: bold; }
-        .bg-red { background: #ea4335; } .bg-green { background: #22c55e; } .bg-orange { background: #f97316; }
+        .card-icon { font-size: 26px; margin-bottom: 8px; }
 
         /* Notice Board */
         .notice-box { background: white; margin: 0 15px 15px 15px; padding: 12px 15px; border-radius: 10px; border-left: 4px solid #115286; box-shadow: 0 2px 6px rgba(0,0,0,0.05); font-size: 13px; }
         
         /* Modal Popup */
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 100; justify-content: center; align-items: flex-end; }
-        .modal-content { background: white; width: 100%; max-height: 80%; border-top-left-radius: 20px; border-top-right-radius: 20px; padding: 20px; overflow-y: auto; }
+        .modal-content { background: white; width: 100%; max-height: 85%; border-top-left-radius: 20px; border-top-right-radius: 20px; padding: 20px; overflow-y: auto; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
         .modal-header h3 { font-size: 16px; color: #115286; }
         .close-btn { font-size: 22px; font-weight: bold; color: #666; border: none; background: none; cursor: pointer; }
@@ -69,9 +66,6 @@
         .nav-item { text-align: center; font-size: 11px; color: #64748b; text-decoration: none; }
         .nav-item.active { color: #115286; font-weight: bold; }
         .nav-item i { font-size: 18px; margin-bottom: 2px; }
-        .slider-container { height: auto !important; min-height: auto !important; }
-.slide { height: auto !important; }
-.slide img { width: 100% !important; height: auto !important; object-fit: contain !important; border-radius: 12px; }
     </style>
 </head>
 <body oncontextmenu="return false;">
@@ -88,11 +82,9 @@
     <div class="slider-container">
         <div class="slider-wrapper">
             <div class="slides" id="slideTrack">
-                <!-- Slide 1 : Brahmastra Banner -->
-<div class="slide" style="height: auto;">
-    <img src="https://i.ibb.co/sv73CYCD/file-0000000055548208884dd7395058a378.png" alt="PM Education Banner">
-</div>
-                <!-- Slide 2 -->
+                <div class="slide">
+                    <img src="https://i.ibb.co/sv73CYCD/file-0000000055548208884dd7395058a378.png" alt="PM Education Banner">
+                </div>
                 <div class="slide">
                     <div class="banner-card banner-2">
                         <h3>Free Mock Test Series 📝</h3>
@@ -100,7 +92,6 @@
                         <a href="#" onclick="openSection('free_tests', 'Free Test')" class="banner-btn">Attempt Free Test</a>
                     </div>
                 </div>
-                <!-- Slide 3 -->
                 <div class="slide">
                     <div class="banner-card banner-3">
                         <h3>PDF Notes & Study Material 📚</h3>
@@ -116,116 +107,89 @@
             <div class="dot"></div>
         </div>
     </div>
-  <!-- Notice Box -->
-  <div class="notice-box">
-    <b>📢 Notice:</b> <span id="liveNotice">Loading notice...</span>
-  </div>
 
-    <!-- 1. AAPKA ORIGINAL GRID (Pahle Jaisa Exact) -->
-  <div class="grid">
-    <div class="card" onclick="openSection('paid_batches', 'Paid Batches')">
-      <div class="card-icon">💎</div>
-      <div class="card-title">Paid Batches</div>
-    </div>
-    <div class="card" onclick="openSection('free_courses', 'Free Courses')">
-      <div class="card-icon">🎁</div>
-      <div class="card-title">Free Courses</div>
-    </div>
-    <div class="card" onclick="openSection('paid_tests', 'Paid Test Series')">
-      <div class="card-icon">📝</div>
-      <div class="card-title">Paid Test Series</div>
-    </div>
-    <div class="card" onclick="openSection('ebooks', 'E-Books & Notes')">
-      <div class="card-icon">📚</div>
-      <div class="card-title">E-Books</div>
-    </div>
-    <div class="card" onclick="openSection('syllabus', 'Syllabus')">
-      <div class="card-icon">📋</div>
-      <div class="card-title">Syllabus</div>
-    </div>
-    <div class="card" onclick="openSection('model_papers', 'Model Papers & PYQ')">
-      <div class="card-icon">🎯</div>
-      <div class="card-title">Model Papers</div>
-    </div>
-  </div>
-
-  <!-- 2. NAYA CLASS-WISE SECTION -->
-  <div style="padding: 10px 15px;">
-    <h3 style="color:#222; font-size:15px; margin: 15px 0 10px;">📚 Target Classes</h3>
-    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px;">
-      
-      <div onclick="showClassMenu('class_9', 'Class 9th')" style="background:#e3f2fd; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#1565c0; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        📘 Class 9th
-      </div>
-      
-      <div onclick="showClassMenu('class_10', 'Class 10th')" style="background:#fff3e0; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#e65100; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        📙 Class 10th
-      </div>
-      
-      <div onclick="showClassMenu('class_11', 'Class 11th')" style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#2e7d32; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        📗 Class 11th
-      </div>
-      
-      <div onclick="showClassMenu('class_12', 'Class 12th')" style="background:#fce4ec; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#c2185b; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        📕 Class 12th
-      </div>
-      
-      <div onclick="showClassMenu('govt_job', 'Govt Job Preparation')" style="background:#ede7f6; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#512da8; cursor:pointer; grid-column:span 2; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        🎯 Govt Job Preparation
-      </div>
+    <!-- Notice Box -->
+    <div class="notice-box">
+        <b>📢 Notice:</b> <span id="liveNotice">Loading notice...</span>
     </div>
 
-    <!-- 3. BOOKMARKS & OFFLINE DOWNLOADS -->
-    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-top:12px;">
-      <div onclick="openBookmarks()" style="background:#fff8e1; border:1px solid #ffe082; padding:10px; border-radius:8px; text-align:center; font-weight:bold; font-size:13px; color:#f57f17; cursor:pointer;">
-        ⭐ Saved Notes
-      </div>
-      <div onclick="openDownloadsModal()" style="background:#e8f5e9; border:1px solid #c8e6c9; padding:10px; border-radius:8px; text-align:center; font-weight:bold; font-size:13px; color:#2e7d32; cursor:pointer;">
-        📥 In-App Downloads
-      </div>
+    <!-- 1. Grid Section -->
+    <div class="grid">
+        <div class="card" onclick="openSection('paid_batches', 'Paid Batches')">
+            <div class="card-icon">💎</div>
+            <div class="card-title">Paid Batches</div>
+        </div>
+        <div class="card" onclick="openSection('free_courses', 'Free Courses')">
+            <div class="card-icon">🎁</div>
+            <div class="card-title">Free Courses</div>
+        </div>
+        <div class="card" onclick="openSection('paid_tests', 'Paid Test Series')">
+            <div class="card-icon">📝</div>
+            <div class="card-title">Paid Test Series</div>
+        </div>
+        <div class="card" onclick="openSection('ebooks', 'E-Books & Notes')">
+            <div class="card-icon">📚</div>
+            <div class="card-title">E-Books</div>
+        </div>
+        <div class="card" onclick="openSection('syllabus', 'Syllabus')">
+            <div class="card-icon">📋</div>
+            <div class="card-title">Syllabus</div>
+        </div>
+        <div class="card" onclick="openSection('model_papers', 'Model Papers & PYQ')">
+            <div class="card-icon">🎯</div>
+            <div class="card-title">Model Papers</div>
+        </div>
     </div>
-  </div>
-<!-- Dynamic Live Thumbnails / Batch Cards Section -->
-<div id="dynamicCardsSection" style="padding: 10px 15px;">
-  <div id="cardsListContainer" style="display: flex; flex-direction: column; gap: 14px;"></div>
-</div>
-  <!-- 4. FLOATING WHATSAPP DOUBT BUTTON -->
-  <a href="https://wa.me/919835033892?text=Hello%20Pankaj%20Sir,%20mujhe%20ek%20doubt%20hai." target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:#fff; border-radius:50%; width:50px; height:50px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,0.3); text-decoration:none; font-size:26px; z-index:9999;">
-    💬
-  </a>
-<!-- Social Media Connect Section (Original HD Logos) -->
-<div style="padding: 16px; margin: 15px 15px 30px; background: #ffffff; border-radius: 14px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); text-align: center;">
-  <h4 style="margin: 0 0 14px; font-size: 15px; color: #333; font-weight: bold;">🌐 Follow & Connect With Us</h4>
-  
-  <div style="display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;">
-    
-    <!-- YouTube Logo -->
-    <a href="https://youtube.com/@pankajeducation1?si=908HCwKs7w8t_vL0" target="_blank" title="YouTube - Pankaj Education" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
-      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube" style="width: 28px; height: 28px; object-fit: contain;">
+
+    <!-- 2. Target Classes Section -->
+    <div style="padding: 10px 15px;">
+        <h3 style="color:#222; font-size:15px; margin: 15px 0 10px;">📚 Target Classes</h3>
+        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px;">
+            <div onclick="showClassMenu('class_9', 'Class 9th')" style="background:#e3f2fd; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#1565c0; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+                📘 Class 9th
+            </div>
+            <div onclick="showClassMenu('class_10', 'Class 10th')" style="background:#fff3e0; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#e65100; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+                📙 Class 10th
+            </div>
+            <div onclick="showClassMenu('class_11', 'Class 11th')" style="background:#e8f5e9; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#2e7d32; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+                📗 Class 11th
+            </div>
+            <div onclick="showClassMenu('class_12', 'Class 12th')" style="background:#fce4ec; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#c2185b; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+                📕 Class 12th
+            </div>
+            <div onclick="showClassMenu('govt_job', 'Govt Job Preparation')" style="background:#ede7f6; padding:12px; border-radius:8px; text-align:center; font-weight:bold; color:#512da8; cursor:pointer; grid-column:span 2; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+                🎯 Govt Job Preparation
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Doubt Button -->
+    <a href="https://wa.me/919835033892?text=Hello%20Pankaj%20Sir,%20mujhe%20ek%20doubt%20hai." target="_blank" style="position:fixed; bottom:20px; right:20px; background:#25D366; color:#fff; border-radius:50%; width:50px; height:50px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,0.3); text-decoration:none; font-size:26px; z-index:9999;">
+        💬
     </a>
 
-    <!-- Instagram 1 (PM Education) -->
-    <a href="https://www.instagram.com/pm_education_?igsh=c3R5MTd0bDV0ZXZ1" target="_blank" title="Instagram - PM Education" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
-      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width: 28px; height: 28px; object-fit: contain;">
-    </a>
+    <!-- Social Media Section -->
+    <div style="padding: 16px; margin: 15px 15px 30px; background: #ffffff; border-radius: 14px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); text-align: center;">
+        <h4 style="margin: 0 0 14px; font-size: 15px; color: #333; font-weight: bold;">🌐 Follow & Connect With Us</h4>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <a href="https://youtube.com/@pankajeducation1?si=908HCwKs7w8t_vL0" target="_blank" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
+                <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube" style="width: 28px; height: 28px; object-fit: contain;">
+            </a>
+            <a href="https://www.instagram.com/pm_education_?igsh=c3R5MTd0bDV0ZXZ1" target="_blank" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
+                <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width: 28px; height: 28px; object-fit: contain;">
+            </a>
+            <a href="https://www.instagram.com/_pan_kaj_m26_?igsh=Mm0xd3B4YzA1YzVz" target="_blank" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
+                <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram Personal" style="width: 28px; height: 28px; object-fit: contain;">
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100054829063219" target="_blank" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
+                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" alt="Facebook" style="width: 28px; height: 28px; object-fit: contain;">
+            </a>
+            <a href="https://wa.me/919835033892?text=Hello%20Pankaj%20Sir,%20mujhe%20ek%20doubt%20hai." target="_blank" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" style="width: 28px; height: 28px; object-fit: contain;">
+            </a>
+        </div>
+    </div>
 
-    <!-- Instagram 2 (Pankaj Sir) -->
-    <a href="https://www.instagram.com/_pan_kaj_m26_?igsh=Mm0xd3B4YzA1YzVz" target="_blank" title="Instagram - Pankaj Sir" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
-      <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram Personal" style="width: 28px; height: 28px; object-fit: contain;">
-    </a>
-
-    <!-- Facebook Logo -->
-    <a href="https://www.facebook.com/profile.php?id=100054829063219" target="_blank" title="Facebook Profile" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
-      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968764.png" alt="Facebook" style="width: 28px; height: 28px; object-fit: contain;">
-    </a>
-
-    <!-- WhatsApp Support Logo -->
-    <a href="https://wa.me/919835033892?text=Hello%20Pankaj%20Sir,%20mujhe%20ek%20doubt%20hai." target="_blank" title="WhatsApp Doubt Support" style="width: 46px; height: 46px; background: #ffffff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-decoration: none;">
-      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" style="width: 28px; height: 28px; object-fit: contain;">
-    </a>
-
-  </div>
-</div>
     <!-- Popup Modal -->
     <div id="contentModal" class="modal">
         <div class="modal-content">
@@ -283,487 +247,199 @@
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
+        // Realtime Notice
         db.ref('app_notice').on('value', snap => {
-    const val = snap.val();
-    document.getElementById('liveNotice').innerText = (val && val.text) ? val.text : (val || "Welcome to PM EDUCATION");
-});
-        // Subject Filter Global State
-let currentSelectedSubject = 'all';
+            const val = snap.val();
+            document.getElementById('liveNotice').innerText = (val && val.text) ? val.text : (val || "Welcome to PM EDUCATION");
+        });
 
-// Subject Filter Bar Generator
-function renderSubjectBar(path) {
-  const isSenior = (path.includes('class_11') || path.includes('class_12'));
-  
-  const subjects = isSenior ? [
-    { id: 'all', name: 'Sabhi (All)' },
-    { id: 'physics', name: '⚡ Physics' },
-    { id: 'chemistry', name: '🧪 Chemistry' },
-    { id: 'biology', name: '🧬 Biology' },
-    { id: 'maths_11_12', name: '📐 Maths' },
-    { id: 'english_core', name: '🔤 English' },
-    { id: 'hindi_core', name: '📖 Hindi' },
-    { id: 'accountancy', name: '📊 Commerce' },
-    { id: 'economics', name: '📈 Economics' },
-    { id: 'history_geo', name: '🏛️ Arts' }
-  ] : [
-    { id: 'all', name: 'Sabhi (All)' },
-    { id: 'maths', name: '📐 Maths' },
-    { id: 'science', name: '🔬 Science' },
-    { id: 'social_science', name: '🌍 SST' },
-    { id: 'hindi', name: '📖 Hindi' },
-    { id: 'english', name: '🔤 English' },
-    { id: 'sanskrit', name: '📜 Sanskrit' },
-    { id: 'computer', name: '💻 Computer' }
-  ];
+        // Global State
+        let currentActiveTargetClass = '';
+        let currentActiveCatKey = '';
+        let currentActiveCatTitle = '';
+        let currentSelectedSubject = 'all';
 
-  let bar = '<div style="display:flex; gap:8px; overflow-x:auto; padding:6px 0 12px; -webkit-overflow-scrolling:touch;">';
-  subjects.forEach(sub => {
-    const isActive = (currentSelectedSubject === sub.id);
-    const bg = isActive ? '#1976d2' : '#eef2f6';
-    const color = isActive ? '#ffffff' : '#333333';
-    bar += `
-      <button onclick="filterSubject('${sub.id}', '${path}')" style="white-space:nowrap; padding:6px 14px; border-radius:20px; border:none; background:${bg}; color:${color}; font-size:12px; font-weight:bold; cursor:pointer;">
-        ${sub.name}
-      </button>
-    `;
-  });
-  bar += '</div><div id="subjectFilteredItems"></div>';
-  return bar;
-}
-
-function filterSubject(subId, path) {
-  currentSelectedSubject = subId;
-  const title = document.getElementById('modalTitle').innerText;
-  openSection(path, title);
+        function closeModal() {
+            document.getElementById('contentModal').style.display = 'none';
         }
+
+        function closePdfViewer() {
+            document.getElementById('pdfViewerScreen').style.display = 'none';
+            document.getElementById('pdfFrame').src = '';
+        }
+
+        function openProtectedPdf(url, title) {
+            document.getElementById('pdfViewerTitle').innerText = decodeURIComponent(title || 'Document');
+            document.getElementById('pdfFrame').src = decodeURIComponent(url);
+            document.getElementById('pdfViewerScreen').style.display = 'flex';
+        }
+
+        // Subject Buttons Generator
+        function getSubjectBar(classKey) {
+            const isSenior = (classKey === 'class_11' || classKey === 'class_12');
+            const subjects = isSenior ? [
+                { id: 'all', name: 'Sabhi (All)' },
+                { id: 'physics', name: '⚡ Physics' },
+                { id: 'chemistry', name: '🧪 Chemistry' },
+                { id: 'biology', name: '🧬 Biology' },
+                { id: 'maths_11_12', name: '📐 Maths' },
+                { id: 'english_core', name: '🔤 English' },
+                { id: 'hindi_core', name: '📖 Hindi' },
+                { id: 'accountancy', name: '📊 Commerce' },
+                { id: 'economics', name: '📈 Economics' },
+                { id: 'history_geo', name: '🏛️ Arts' }
+            ] : [
+                { id: 'all', name: 'Sabhi (All)' },
+                { id: 'maths', name: '📐 Maths' },
+                { id: 'science', name: '🔬 Science' },
+                { id: 'social_science', name: '🌍 SST' },
+                { id: 'hindi', name: '📖 Hindi' },
+                { id: 'english', name: '🔤 English' },
+                { id: 'sanskrit', name: '📜 Sanskrit' },
+                { id: 'computer', name: '💻 Computer' }
+            ];
+
+            let bar = '<div style="display:flex; gap:8px; overflow-x:auto; padding:6px 0 12px; margin-bottom:8px; -webkit-overflow-scrolling:touch;">';
+            subjects.forEach(sub => {
+                const isActive = (currentSelectedSubject === sub.id);
+                const bg = isActive ? '#115286' : '#f0f2f5';
+                const color = isActive ? '#ffffff' : '#333333';
+                bar += `
+                    <button onclick="applySubjectFilter('${sub.id}')" style="white-space:nowrap; padding:6px 14px; border-radius:18px; border:none; background:${bg}; color:${color}; font-size:12px; font-weight:bold; cursor:pointer;">
+                        ${sub.name}
+                    </button>
+                `;
+            });
+            bar += '</div>';
+            return bar;
+        }
+
+        function applySubjectFilter(subId) {
+            currentSelectedSubject = subId;
+            loadMaterialList(currentActiveTargetClass, currentActiveCatKey, currentActiveCatTitle);
+        }
+
+        // 1. Grid & Normal Sections
         function openSection(path, title) {
-  document.getElementById('modalTitle').innerText = title;
-  const listContainer = document.getElementById('modalList');
-  listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#888;">Loading...</p>';
-  document.getElementById('contentModal').style.display = 'block';
+            document.getElementById('modalTitle').innerText = title;
+            const listContainer = document.getElementById('modalList');
+            listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#888;">Loading...</p>';
+            document.getElementById('contentModal').style.display = 'flex';
 
-  db.ref(path).once('value', snap => {
-    const data = snap.val();
-        listContainer.innerHTML = (path.indexOf('class_') !== -1 ? renderSubjectBar(path) : '');
-    if (!data) {
-      listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#999;">No content available.</p>';
-      return;
-    }
+            db.ref(path).once('value', snap => {
+                const data = snap.val();
+                listContainer.innerHTML = '';
 
-    Object.keys(data).reverse().forEach(key => {
-      const item = data[key];
-      if (!item) return;
-      if (currentSelectedSubject !== 'all' && item.subject && item.subject !== currentSelectedSubject) {
-        return;
+                if (!data) {
+                    listContainer.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">Koi content uplabdh nahi hai.</p>';
+                    return;
+                }
+
+                Object.keys(data).reverse().forEach(key => {
+                    const item = data[key];
+                    if (!item) return;
+
+                    if (path === 'app_news') {
+                        const row = document.createElement('div');
+                        row.className = 'item-row';
+                        row.style.cssText = "background:#fff; border-radius:8px; padding:12px; margin-bottom:10px; border-left:4px solid #115286; box-shadow:0 2px 5px rgba(0,0,0,0.05); display:block;";
+                        row.innerHTML = `
+                            <div style="font-size:11px; color:#888; margin-bottom:3px;">📢 ${item.date || ''}</div>
+                            <div style="font-weight:bold; font-size:15px; color:#222; margin-bottom:5px;">${item.title || ''}</div>
+                            <div style="font-size:13px; color:#555; line-height:1.4; white-space:pre-wrap;">${item.description || ''}</div>
+                        `;
+                        listContainer.appendChild(row);
+                    } else {
+                        const itemLink = item.url || item.link || '';
+                        const itemHeading = item.title || item.name || 'Untitled';
+                        const row = document.createElement('div');
+                        row.className = 'item-row';
+                        row.innerHTML = `
+                            <div class="item-title">${itemHeading}</div>
+                            <button class="item-btn" onclick="openProtectedPdf('${encodeURIComponent(itemLink)}', '${encodeURIComponent(itemHeading)}')">Open</button>
+                        `;
+                        listContainer.appendChild(row);
+                    }
+                });
+            });
         }
-      const row = document.createElement('div');
-      row.className = 'item-row';
 
-      if (path === 'app_news') {
-        row.style.cssText = "background:#fff; border-radius:8px; padding:12px; margin-bottom:10px; border-left:4px solid #1976d2; box-shadow:0 1px 4px rgba(0,0,0,0.08); display:block; width:100%; box-sizing:border-box;";
-        row.innerHTML = `
-          <div style="font-size:11px; color:#888; margin-bottom:3px;">📅 ${item.date || ''}</div>
-          <div style="font-weight:bold; font-size:15px; color:#222; margin-bottom:5px;">${item.title || ''}</div>
-          <div style="font-size:13px; color:#555; line-height:1.4; white-space:pre-wrap;">${item.description || ''}</div>
-        `;
-      } else {
-        const itemLink = item.url || item.link || '';
-        const itemHeading = item.title || item.name || 'Untitled';
-        const isPdfSection = ['pdf_notes', 'ebooks', 'syllabus'].includes(path);
-        const clickAction = isPdfSection 
-          ? `openProtectedPdf('${encodeURIComponent(itemLink)}', '${encodeURIComponent(itemHeading)}')` 
-          : `window.open('${itemLink}', '_blank')`;
+        // 2. Class Submenu (Notes, Formula Books, Tests, PYQ)
+        function showClassMenu(classKey, className) {
+            currentActiveTargetClass = classKey;
+            currentSelectedSubject = 'all';
 
-        row.innerHTML = `
-          <div class="item-title">${itemHeading}</div>
-          <button class="item-btn" onclick="${clickAction}">Open</button>
-        `;
-      }
+            document.getElementById('modalTitle').innerText = className;
+            const listContainer = document.getElementById('modalList');
+            document.getElementById('contentModal').style.display = 'flex';
 
-      listContainer.appendChild(row);
-    });
-// Global State
-var currentActiveTargetClass = '';
-var currentActiveCatKey = '';
-var currentActiveCatTitle = '';
-var currentSelectedSubject = 'all';
-
-// Subject Buttons Generator
-function getSubjectBar(classKey) {
-  const isSenior = (classKey === 'class_11' || classKey === 'class_12');
-  
-  const subjects = isSenior ? [
-    { id: 'all', name: 'Sabhi (All)' },
-    { id: 'physics', name: '⚡ Physics' },
-    { id: 'chemistry', name: '🧪 Chemistry' },
-    { id: 'biology', name: '🧬 Biology' },
-    { id: 'maths_11_12', name: '📐 Maths' },
-    { id: 'english_core', name: '🔤 English' },
-    { id: 'hindi_core', name: '📖 Hindi' },
-    { id: 'accountancy', name: '📊 Commerce' },
-    { id: 'economics', name: '📈 Economics' },
-    { id: 'history_geo', name: '🏛️ Arts' }
-  ] : [
-    { id: 'all', name: 'Sabhi (All)' },
-    { id: 'maths', name: '📐 Maths' },
-    { id: 'science', name: '🔬 Science' },
-    { id: 'social_science', name: '🌍 SST' },
-    { id: 'hindi', name: '📖 Hindi' },
-    { id: 'english', name: '🔤 English' },
-    { id: 'sanskrit', name: '📜 Sanskrit' },
-    { id: 'computer', name: '💻 Computer' }
-  ];
-
-  let bar = '<div style="display:flex; gap:8px; overflow-x:auto; padding:6px 0 12px; margin-bottom:8px; -webkit-overflow-scrolling:touch;">';
-  subjects.forEach(sub => {
-    const isActive = (currentSelectedSubject === sub.id);
-    const bg = isActive ? '#1976d2' : '#f0f2f5';
-    const color = isActive ? '#ffffff' : '#333333';
-    bar += `
-      <button onclick="applySubjectFilter('${sub.id}')" style="white-space:nowrap; padding:6px 14px; border-radius:18px; border:none; background:${bg}; color:${color}; font-size:12px; font-weight:bold; cursor:pointer;">
-        ${sub.name}
-      </button>
-    `;
-  });
-  bar += '</div>';
-  return bar;
-}
-
-function applySubjectFilter(subId) {
-  currentSelectedSubject = subId;
-  loadMaterialList(currentActiveTargetClass, currentActiveCatKey, currentActiveCatTitle);
-}
-
-function filterSubject(subId, path) {
-  currentSelectedSubject = subId;
-  const title = document.getElementById('modalTitle').innerText;
-  openSection(path, title);
-}
-
-function openSection(path, title) {
-  document.getElementById('modalTitle').innerText = title;
-  const listContainer = document.getElementById('modalList');
-  listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#888;">Loading...</p>';
-  document.getElementById('contentModal').style.display = 'block';
-
-  db.ref(path).once('value', snap => {
-    const data = snap.val();
-    listContainer.innerHTML = '';
-
-    if (!data) {
-      listContainer.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">No content available.</p>';
-      return;
-    }
-
-    Object.keys(data).reverse().forEach(key => {
-      const item = data[key];
-      if (!item) return;
-
-      if (path === 'app_news') {
-        const row = document.createElement('div');
-        row.className = 'item-row';
-        row.style.cssText = "background:#fff; border-radius:8px; padding:12px; margin-bottom:10px; border-left:4px solid #1976d2; box-shadow:0 2px 5px rgba(0,0,0,0.05);";
-        row.innerHTML = `
-          <div style="font-size:11px; color:#888; margin-bottom:3px;">📢 ${item.date || ''}</div>
-          <div style="font-weight:bold; font-size:15px; color:#222; margin-bottom:5px;">${item.title || ''}</div>
-          <div style="font-size:13px; color:#555; line-height:1.4; white-space:pre-wrap;">${item.description || ''}</div>
-        `;
-        listContainer.appendChild(row);
-      } else {
-        const itemLink = item.url || item.link || '';
-        const itemHeading = item.title || item.name || 'Untitled';
-        const row = document.createElement('div');
-        row.className = 'item-row';
-        row.innerHTML = `
-          <div class="item-title">${itemHeading}</div>
-          <button class="item-btn" onclick="openProtectedPdf('${encodeURIComponent(itemLink)}', '${encodeURIComponent(itemHeading)}')">Open</button>
-        `;
-        listContainer.appendChild(row);
-      }
-    });
-  });
-}
-function applySubjectFilter(subId) {
-  currentSelectedSubject = subId;
-  loadMaterialList(currentActiveTargetClass, currentActiveCatKey, currentActiveCatTitle);
-}
-
-// 1. Class Submenu (Notes, Formula Book, Tests, PYQ)
-function showClassMenu(classKey, className) {
-  currentActiveTargetClass = classKey;
-  currentSelectedSubject = 'all';
-
-  document.getElementById('modalTitle').innerText = className;
-  const listContainer = document.getElementById('modalList');
-  document.getElementById('contentModal').style.display = 'block';
-
-  listContainer.innerHTML = `
-    <div style="display:flex; flex-direction:column; gap:10px; padding:10px 0;">
-      <button onclick="loadMaterialList('${classKey}', 'notes', '${className} - Notes')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">📖 Full Chapter Notes</button>
-      <button onclick="loadMaterialList('${classKey}', 'formula', '${className} - Formula')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">⚡ Formula Books</button>
-      <button onclick="loadMaterialList('${classKey}', 'tests', '${className} - Test Series')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">📝 Test Series</button>
-      <button onclick="loadMaterialList('${classKey}', 'pyq', '${className} - Model Papers')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">🎯 Model / PYQ Papers</button>
-    </div>
-  `;
-}
-
-// 2. Material List Renderer (Subject Filter + Cards)
-function loadMaterialList(classKey, category, categoryTitle) {
-  currentActiveTargetClass = classKey;
-  currentActiveCatKey = category;
-  currentActiveCatTitle = categoryTitle;
-
-  document.getElementById('modalTitle').innerText = categoryTitle;
-  const listContainer = document.getElementById('modalList');
-  listContainer.innerHTML = getSubjectBar(classKey) + '<div id="classItemsContainer"><p style="text-align:center; padding:15px; color:#888;">Loading...</p></div>';
-
-  db.ref(`materials/${classKey}/${category}`).once('value', snap => {
-    const itemsDiv = document.getElementById('classItemsContainer');
-    itemsDiv.innerHTML = '';
-    const data = snap.val();
-
-    if (!data) {
-      itemsDiv.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">Koi content uplabdh nahi hai.</p>';
-      return;
-    }
-
-    let found = 0;
-    Object.keys(data).reverse().forEach(key => {
-      const item = data[key];
-      if (!item) return;
-
-      // Subject Filter Check
-      if (currentSelectedSubject !== 'all' && item.subject && item.subject !== currentSelectedSubject) {
-        return;
-      }
-
-      found++;
-      const isPaid = item.price && item.price !== '0' && item.price !== 'Free';
-      const card = document.createElement('div');
-      card.style.cssText = "background:#fff; border:1px solid #eee; border-radius:12px; padding:15px; margin-bottom:12px; box-shadow:0 2px 5px rgba(0,0,0,0.05);";
-
-      card.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-          <div style="font-weight:bold; font-size:15px; color:#222;">${item.title}</div>
-          <span style="font-size:11px; font-weight:bold; background:${isPaid ? '#fff3e0' : '#e8f5e9'}; color:${isPaid ? '#e65100' : '#2e7d32'}; padding:3px 8px; border-radius:12px;">
-            ${item.price || 'Free'}
-          </span>
-        </div>
-        <div style="margin-top:10px; display:flex; gap:8px;">
-          ${isPaid 
-            ? `<button onclick="buyNowPrompt('${item.title}', '${item.price}')" style="flex:1; background:#ff9800; color:#fff; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;">Unlock ₹${item.price}</button>` 
-            : `<button onclick="openProtectedPdf('${encodeURIComponent(item.link || item.url)}', '${encodeURIComponent(item.title)}')" style="flex:1; background:#1976d2; color:#fff; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;">Open PDF</button>`
-          }
-        </div>
-      `;
-      itemsDiv.appendChild(card);
-    });
-
-    if (found === 0) {
-      itemsDiv.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">Is subject me koi material nahi mila.</p>';
-    }
-  });
-}
-
-// 3. Buy Prompt (UPI Details)
-function buyNowPrompt(title, price) {
-  const upiId = "9835033892@upi"; // Yahan aapka UPI ID
-  alert(`📢 Unlock Course / Notes:\n\n📖 Material: ${title}\n💰 Price: ${price}\n\n👉 UPI ID par payment karein: ${upiId}\n\nPayment ka screenshot WhatsApp button par bhejein taaki aapka access turant unlock ho sake!`);
-}
-
-// 4. In-App Download (Storage Lock)
-function saveDocInApp(title, url) {
-  let downloads = JSON.parse(localStorage.getItem('app_offline_docs') || '[]');
-  if (downloads.some(d => d.title === title)) {
-    alert("Yeh file pehle se app me downloaded hai!");
-    return;
-  }
-  downloads.push({
-    title: title,
-    url: url,
-    date: new Date().toLocaleDateString('en-GB')
-  });
-  localStorage.setItem('app_offline_docs', JSON.stringify(downloads));
-  alert("✅ Success! PDF aapke 'In-App Downloads' me save ho gaya.");
-}
-
-function openDownloadsModal() {
-  document.getElementById('modalTitle').innerText = "📥 In-App Downloads";
-  const listContainer = document.getElementById('modalList');
-  document.getElementById('contentModal').style.display = 'block';
-
-  const downloads = JSON.parse(localStorage.getItem('app_offline_docs') || '[]');
-  listContainer.innerHTML = '';
-
-  if (downloads.length === 0) {
-    listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#999;">Koi offline document save nahi hai.</p>';
-    return;
-  }
-
-  downloads.forEach((item, index) => {
-    const card = document.createElement('div');
-    card.style.cssText = "background:#fff; border-radius:8px; padding:12px; margin-bottom:10px; border-left:4px solid #2e7d32; box-shadow:0 1px 3px rgba(0,0,0,0.06);";
-    card.innerHTML = `
-      <div style="font-weight:bold; font-size:14px; color:#222;">${item.title}</div>
-      <div style="font-size:11px; color:#888; margin:3px 0;">Saved: ${item.date}</div>
-      <div style="margin-top:8px; display:flex; gap:8px;">
-        <button onclick="openProtectedPdf('${encodeURIComponent(item.url)}', '${encodeURIComponent(item.title)}')" style="background:#2e7d32; color:#fff; border:none; padding:6px 12px; border-radius:5px; font-size:12px; cursor:pointer;">👁️ Read Offline</button>
-        <button onclick="removeOfflineDoc(${index})" style="background:#ffebee; color:#c62828; border:1px solid #ffcdd2; padding:6px 10px; border-radius:5px; font-size:12px; cursor:pointer;">🗑️ Remove</button>
-      </div>
-    `;
-    listContainer.appendChild(card);
-  });
-}
-
-function removeOfflineDoc(index) {
-  let downloads = JSON.parse(localStorage.getItem('app_offline_docs') || '[]');
-  downloads.splice(index, 1);
-  localStorage.setItem('app_offline_docs', JSON.stringify(downloads));
-  openDownloadsModal();
-}
-
-// 5. Bookmarks Handler
-function toggleBookmark(itemStr) {
-  const item = JSON.parse(decodeURIComponent(itemStr));
-  let bookmarks = JSON.parse(localStorage.getItem('my_bookmarks') || '[]');
-  const index = bookmarks.findIndex(b => b.title === item.title);
-  
-  if (index > -1) {
-    bookmarks.splice(index, 1);
-    alert("Bookmark se hata diya gaya!");
-  } else {
-    bookmarks.push(item);
-    alert("Bookmark me save ho gaya! ⭐");
-  }
-  localStorage.setItem('my_bookmarks', JSON.stringify(bookmarks));
-}
-
-function openBookmarks() {
-  document.getElementById('modalTitle').innerText = "⭐ My Saved Notes";
-  const listContainer = document.getElementById('modalList');
-  document.getElementById('contentModal').style.display = 'block';
-
-  const bookmarks = JSON.parse(localStorage.getItem('my_bookmarks') || '[]');
-  listContainer.innerHTML = '';
-
-  if (bookmarks.length === 0) {
-    listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#999;">Koi bookmark save nahi hai.</p>';
-    return;
-  }
-
-  bookmarks.forEach(item => {
-    const card = document.createElement('div');
-    card.style.cssText = "background:#fff; border-radius:8px; padding:12px; margin-bottom:10px; border-left:4px solid #fbc02d; box-shadow:0 1px 3px rgba(0,0,0,0.06);";
-    card.innerHTML = `
-      <div style="font-weight:bold; font-size:14px; color:#222;">${item.title}</div>
-      <div style="margin-top:8px;">
-        <button onclick="openProtectedPdf('${encodeURIComponent(item.link)}', '${encodeURIComponent(item.title)}')" style="background:#1976d2; color:#fff; border:none; padding:6px 12px; border-radius:5px; font-size:12px; cursor:pointer;">👁️ Read</button>
-      </div>
-    `;
-    listContainer.appendChild(card);
-  });
-}
-// Custom Toast Trigger (Replaces Browser Alert)
-function showToast(message) {
-  const toast = document.getElementById("customToast");
-  if (!toast) return;
-  toast.innerText = message;
-  toast.style.display = "block";
-  
-  clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(() => {
-    toast.style.display = "none";
-  }, 2500);
-}
-
-// 1. In-App Download (Storage Lock with Toast)
-function saveDocInApp(title, url) {
-  let downloads = JSON.parse(localStorage.getItem('app_offline_docs') || '[]');
-  if (downloads.some(d => d.title === title)) {
-    showToast("⚠️ Yeh file pehle se downloaded hai!");
-    return;
-  }
-  downloads.push({
-    title: title,
-    url: url,
-    date: new Date().toLocaleDateString('en-GB')
-  });
-  localStorage.setItem('app_offline_docs', JSON.stringify(downloads));
-  showToast("✅ PDF 'In-App Downloads' me save ho gaya!");
-}
-
-// 2. Bookmarks Handler with Toast
-function toggleBookmark(itemStr) {
-  const item = JSON.parse(decodeURIComponent(itemStr));
-  let bookmarks = JSON.parse(localStorage.getItem('my_bookmarks') || '[]');
-  const index = bookmarks.findIndex(b => b.title === item.title);
-  
-  if (index > -1) {
-    bookmarks.splice(index, 1);
-    showToast("❌ Bookmark se hata diya gaya!");
-  } else {
-    bookmarks.push(item);
-    showToast("⭐ Bookmark me save ho gaya!");
-  }
-  localStorage.setItem('my_bookmarks', JSON.stringify(bookmarks));
+            listContainer.innerHTML = `
+                <div style="display:flex; flex-direction:column; gap:10px; padding:10px 0;">
+                    <button onclick="loadMaterialList('${classKey}', 'notes', '${className} - Notes')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">📖 Full Chapter Notes</button>
+                    <button onclick="loadMaterialList('${classKey}', 'formula', '${className} - Formula')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">⚡ Formula Books</button>
+                    <button onclick="loadMaterialList('${classKey}', 'tests', '${className} - Test Series')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">📝 Test Series</button>
+                    <button onclick="loadMaterialList('${classKey}', 'pyq', '${className} - Model Papers')" style="padding:14px; text-align:left; border-radius:10px; border:1px solid #ddd; background:#fff; font-size:14px; font-weight:bold; cursor:pointer;">🎯 Model / PYQ Papers</button>
+                </div>
+            `;
         }
-</script>
-    <!-- Custom In-App Toast Notification (No URL popup) -->
-<div id="customToast" style="display:none; position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:rgba(30, 30, 30, 0.92); color:#fff; padding:12px 22px; border-radius:25px; font-size:14px; font-weight:500; z-index:10000; box-shadow:0 4px 12px rgba(0,0,0,0.3); text-align:center; max-width:85%; animation:fadeIn 0.3s ease;"></div>
 
-<style>
-@keyframes fadeIn {
-  from { opacity: 0; bottom: 60px; }
-  to { opacity: 1; bottom: 80px; }
-}
-// Firebase Realtime Listener for Dynamic Cards & Thumbnails
-db.ref('app_dynamic_cards').on('value', snapshot => {
-  const container = document.getElementById('cardsListContainer');
-  if (!container) return;
-  
-  container.innerHTML = '';
-  const data = snapshot.val();
+        // 3. Material List with Subject Filter (Science, Maths, English etc.)
+        function loadMaterialList(classKey, category, categoryTitle) {
+            currentActiveTargetClass = classKey;
+            currentActiveCatKey = category;
+            currentActiveCatTitle = categoryTitle;
 
-  if (!data) return;
+            document.getElementById('modalTitle').innerText = categoryTitle;
+            const listContainer = document.getElementById('modalList');
+            listContainer.innerHTML = getSubjectBar(classKey) + '<div id="classItemsContainer"><p style="text-align:center; padding:15px; color:#888;">Loading...</p></div>';
 
-  Object.keys(data).forEach(key => {
-    const item = data[key];
-    
-    // Dynamic Card Structure
-    const cardHtml = `
-      <div onclick="handleCardClick('${item.actionType}', '${encodeURIComponent(item.target)}', '${encodeURIComponent(item.title)}')" 
-           style="background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.2s;">
-        <img src="${item.imageUrl}" alt="${item.title}" style="width: 100%; height: auto; max-height: 180px; object-fit: cover; display: block;" onerror="this.style.display='none'">
-        <div style="padding: 10px 12px; font-weight: bold; font-size: 14px; color: #333; display: flex; justify-content: space-between; align-items: center;">
-          <span>${item.title}</span>
-          <span style="color: #1976d2; font-size: 12px;">Open ➔</span>
-        </div>
-      </div>
-    `;
-    container.innerHTML += cardHtml;
-  });
-});
+            db.ref(`materials/${classKey}/${category}`).once('value', snap => {
+                const itemsDiv = document.getElementById('classItemsContainer');
+                itemsDiv.innerHTML = '';
+                const data = snap.val();
 
-// Touch / Click Router
-function handleCardClick(actionType, encodedTarget, encodedTitle) {
-  const target = decodeURIComponent(encodedTarget);
-  const title = decodeURIComponent(encodedTitle);
+                if (!data) {
+                    itemsDiv.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">Koi content uplabdh nahi hai.</p>';
+                    return;
+                }
 
-  if (actionType === 'pdf') {
-    // Direct in-app protected PDF Viewer open hoga
-    openProtectedPdf(encodeURIComponent(target), encodeURIComponent(title));
-  } else if (actionType === 'class') {
-    // Class folder / category modal open karein
-    if (typeof showClassMenu === "function") {
-      showClassMenu(target, title);
-    }
-  } else if (actionType === 'youtube' || actionType === 'url') {
-    // External link ya YouTube video open karein
-    window.open(target, '_blank');
-  }
+                let found = 0;
+                Object.keys(data).reverse().forEach(key => {
+                    const item = data[key];
+                    if (!item) return;
 
-    }
-</script>
-</style>
+                    // Filter by selected subject
+                    if (currentSelectedSubject !== 'all' && item.subject && item.subject !== currentSelectedSubject) {
+                        return;
+                    }
+
+                    found++;
+                    const isPaid = item.price && item.price !== '0' && item.price !== 'Free';
+                    const card = document.createElement('div');
+                    card.style.cssText = "background:#fff; border:1px solid #eee; border-radius:12px; padding:15px; margin-bottom:12px; box-shadow:0 2px 5px rgba(0,0,0,0.05);";
+
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div style="font-weight:bold; font-size:15px; color:#222;">${item.title}</div>
+                            <span style="font-size:11px; font-weight:bold; background:${isPaid ? '#fff3e0' : '#e8f5e9'}; color:${isPaid ? '#e65100' : '#2e7d32'}; padding:3px 8px; border-radius:12px;">
+                                ${item.price || 'Free'}
+                            </span>
+                        </div>
+                        <div style="margin-top:10px; display:flex; gap:8px;">
+                            ${isPaid 
+                                ? `<button onclick="alert('Batch lene ke liye WhatsApp par connect karein!')" style="flex:1; background:#ff9800; color:#fff; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;">Unlock ₹${item.price}</button>` 
+                                : `<button onclick="openProtectedPdf('${encodeURIComponent(item.link || item.url)}', '${encodeURIComponent(item.title)}')" style="flex:1; background:#115286; color:#fff; border:none; padding:8px; border-radius:6px; font-weight:bold; cursor:pointer;">Open PDF</button>`
+                            }
+                        </div>
+                    `;
+                    itemsDiv.appendChild(card);
+                });
+
+                if (found === 0) {
+                    itemsDiv.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">Is subject me koi material nahi mila.</p>';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
