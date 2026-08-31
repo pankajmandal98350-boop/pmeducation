@@ -344,8 +344,7 @@ function filterSubject(subId, path) {
 
   db.ref(path).once('value', snap => {
     const data = snap.val();
-    listContainer.innerHTML = '';
-    
+        listContainer.innerHTML = (path.indexOf('class_') !== -1 ? renderSubjectBar(path) : '');
     if (!data) {
       listContainer.innerHTML = '<p style="text-align:center; padding:20px; color:#999;">No content available.</p>';
       return;
