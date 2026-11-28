@@ -441,5 +441,33 @@
             });
         }
     </script>
+    <!-- PM EDUCATION Original Logo Animation -->
+<div id="pm-splash" style="position:fixed;inset:0;background:linear-gradient(135deg,#0f172a,#1e3a8a);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;transition:opacity 0.6s ease;">
+  <img id="pm-splash-img" src="" alt="PM EDUCATION" style="width:130px;height:130px;border-radius:50%;object-fit:cover;box-shadow:0 0 28px rgba(59,130,246,0.85);animation:pmZoom 1.2s ease-out forwards;">
+  <h1 style="color:#fff;font-family:sans-serif;font-size:24px;margin-top:16px;letter-spacing:2px;animation:pmFadeUp 1.4s ease-out forwards;">PM EDUCATION</h1>
+  <p style="color:#93c5fd;font-family:sans-serif;font-size:13px;margin-top:6px;animation:pmFadeUp 1.8s ease-out forwards;">BY PANKAJ SIR</p>
+</div>
+<style>
+  @keyframes pmZoom { 0% { transform: scale(0.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes pmFadeUp { 0% { transform: translateY(15px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+</style>
+<script>
+  (function() {
+    const headerImg = document.querySelector('header img, .logo img, img');
+    const splashImg = document.getElementById('pm-splash-img');
+    if (headerImg && headerImg.src) {
+      splashImg.src = headerImg.src;
+    } else {
+      splashImg.style.display = 'none';
+    }
+    setTimeout(() => {
+      const splash = document.getElementById('pm-splash');
+      if (splash) {
+        splash.style.opacity = '0';
+        setTimeout(() => splash.remove(), 600);
+      }
+    }, 2500);
+  })();
+</script>
 </body>
 </html>
