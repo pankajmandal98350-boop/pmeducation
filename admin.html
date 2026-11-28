@@ -329,5 +329,40 @@ function publishDynamicCard() {
     .catch(err => alert("Error: " + err.message));
 }    
 </script>
+    <!-- Paid Batch Approval Panel with Student Photo & Full Details -->
+<div style="max-width:520px;margin:20px auto;padding:16px;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.1);font-family:sans-serif;">
+  <h3 style="margin-top:0;color:#1e3a8a;">👨‍🎓 Registered Students (Photo, Details & Paid Approve)</h3>
+  <div id="admin-student-list" style="font-size:14px;">Loading...</div>
+</div>
+<script>
+  firebase.database().ref('students').on('value', snap => {
+    const list = document.getElementById('admin-student-list');
+    list.innerHTML = '';
+    if (!snap.exists()) { list.innerHTML = 'Abhi koi student register nahi hua hai.'; return; }
+    snap.forEach(child => {
+      const s = child.val();
+      const isPaid = s.paid === true;
+      const picUrl = s.photo || 'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
+      list.innerHTML += `
+        <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #e2e8f0;align-items:flex-start;">
+          <img src="${picUrl}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid #cbd5e1;flex-shrink:0;">
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:15px;color:#0f172a;">${s.name} (${s.class || '-'})</b>
+              <span style="font-size:12px;font-weight:bold;color:${isPaid?'#16a34a':'#64748b'};">${isPaid?'✅ PAID':'FREE'}</span>
+            </div>
+            <div style="font-size:12px;color:#475569;margin:4px 0 8px;">
+              📱 ${s.phone} | 🔑 Pass: <b>${s.pass}</b><br>
+              📍 ${s.district || '-'}, ${s.state || '-'} (Date: ${s.date || '-'})
+            </div>
+            <div>
+              <button onclick="firebase.database().ref('students/${s.phone}/paid').set(true)" style="background:#16a34a;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:12px;margin-right:6px;">Paid Approve</button>
+              <button onclick="firebase.database().ref('students/${s.phone}/paid').set(false)" style="background:#dc2626;color:#fff;border:none;padding:6px 12px;border-radius:6px;font-size:12px;">Remove Paid</button>
+            </div>
+          </div>
+        </div>`;
+    });
+  });
+</script>
 </body>
 </html>
