@@ -441,6 +441,188 @@
             });
         }
     </script>
+<!-- PM EDUCATION Student Login, Sign Up (Optional Photo) & Forgot Password System -->
+<div id="pm-auth-box" style="position:fixed;inset:0;background:linear-gradient(135deg,#0f172a,#1e3a8a);z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px;font-family:sans-serif;overflow-y:auto;">
+  <div style="background:#fff;width:100%;max-width:370px;border-radius:16px;padding:22px;box-shadow:0 10px 25px rgba(0,0,0,0.3);margin:auto;">
+    <h2 style="margin:0 0 4px;color:#1e3a8a;text-align:center;">PM EDUCATION</h2>
+    <p style="margin:0 0 14px;color:#64748b;font-size:13px;text-align:center;">Student Login / New Registration</p>
 
+    <!-- Alert / Message Box -->
+    <div id="pm-auth-msg" style="display:none;padding:10px;border-radius:8px;font-size:13px;margin-bottom:12px;text-align:center;"></div>
+
+    <!-- 1. Login Form -->
+    <div id="pm-login-form">
+      <input id="pm-phone" type="tel" placeholder="Mobile Number (10 digits) *" maxlength="10" style="width:100%;padding:10px;margin-bottom:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">
+      <input id="pm-pass" type="password" placeholder="Password *" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">
+      <div style="text-align:right;margin-bottom:12px;">
+        <a href="javascript:void(0)" onclick="showAuthView('forgot')" style="color:#dc2626;font-size:12px;font-weight:bold;text-decoration:none;">Forgot Password?</a>
+      </div>
+      <button onclick="pmLogin()" style="width:100%;padding:11px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;">Sign In (Login)</button>
+      <p style="text-align:center;font-size:13px;margin-top:14px;color:#475569;">Naye student hain? <a href="javascript:void(0)" onclick="showAuthView('signup')" style="color:#2563eb;font-weight:bold;">Sign Up Karein</a></p>
+    </div>
+
+    <!-- 2. Sign Up Form -->
+    <div id="pm-signup-form" style="display:none;">
+      <!-- Optional Profile Photo -->
+      <div style="text-align:center;margin-bottom:12px;">
+        <label for="reg-pic" style="cursor:pointer;display:inline-block;">
+          <img id="reg-pic-preview" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #2563eb;">
+          <div style="font-size:11px;color:#2563eb;font-weight:bold;margin-top:3px;">📷 Photo Lagayein (Optional)</div>
+        </label>
+        <input id="reg-pic" type="file" accept="image/*" onchange="previewStudentPic(event)" style="display:none;">
+      </div>
+
+      <input id="reg-name" type="text" placeholder="Student Name (Poora Naam) *" style="width:100%;padding:10px;margin-bottom:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">
+      <select id="reg-class" style="width:100%;padding:10px;margin-bottom:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff;">
+        <option value="">-- Apna Class Chunein * --</option>
+        <option value="Class 8">Class 8</option>
+        <option value="Class 9">Class 9</option>
+        <option value="Class 10">Class 10 (Board)</option>
+        <option value="Class 11">Class 11</option>
+        <option value="Class 12">Class 12 (Board)</option>
+        <option value="Other">Other / Competitive</option>
+      </select>
+      <input id="reg-phone" type="tel" placeholder="Mobile Number (10 digits) *" maxlength="10" style="width:100%;padding:10px;margin-bottom:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">
+      <input id="reg-pass" type="password" placeholder="Naya Password Banayein *" style="width:100%;padding:10px;margin-bottom:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">
+      <input id="reg-state" type="text" value="Jharkhand" placeholder="State (Rajya) *" style="width:100%;padding:10px;margin-bottom:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">
+      <input id="reg-district" type="text" placeholder="District (Zila - jaise Dumka) *" style="width:100%;padding:10px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">
+      <button onclick="pmSignup()" style="width:100%;padding:11px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;">Register & Start Free</button>
+      <p style="text-align:center;font-size:13px;margin-top:12px;color:#475569;">Pehle se account hai? <a href="javascript:void(0)" onclick="showAuthView('login')" style="color:#2563eb;font-weight:bold;">Sign In Karein</a></p>
+    </div>
+
+    <!-- 3. Forgot Password Form -->
+    <div id="pm-forgot-form" style="display:none;">
+      <p style="font-size:12px;color:#475569;margin-top:0;">Apna registered <b>Mobile Number</b> aur <b>Naam</b> dalein, aapka purana password dikh jayega:</p>
+      <input id="fp-phone" type="tel" placeholder="Registered Mobile Number" maxlength="10" style="width:100%;padding:10px;margin-bottom:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">
+      <input id="fp-name" type="text" placeholder="Apna Registered Naam Dalein" style="width:100%;padding:10px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;">
+      <button onclick="pmForgotPass()" style="width:100%;padding:11px;background:#d97706;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;">Password Pata Karein</button>
+      <p style="text-align:center;font-size:13px;margin-top:12px;color:#475569;"><a href="javascript:void(0)" onclick="showAuthView('login')" style="color:#2563eb;font-weight:bold;">← Wapas Sign In Par Jayein</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Paid Batch Lock Popup -->
+<div id="pm-paid-lock" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.85);z-index:99999;align-items:center;justify-content:center;padding:16px;font-family:sans-serif;">
+  <div style="background:#fff;width:100%;max-width:340px;border-radius:16px;padding:22px;text-align:center;">
+    <div style="font-size:36px;">🔒</div>
+    <h3 style="margin:8px 0;color:#1e3a8a;">Paid Crash Course Batch</h3>
+    <p style="font-size:13px;color:#475569;line-height:1.5;">Yeh content sirf <b>Paid Batch (₹300/month)</b> ke students ke liye hai. Fee jama karne ke baad Pankaj Sir se approve karwayein.</p>
+    <button onclick="document.getElementById('pm-paid-lock').style.display='none'" style="margin-top:12px;width:100%;padding:10px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-weight:bold;">Theek Hai (Free Content Dekhein)</button>
+  </div>
+</div>
+
+<script>
+  window.isPmPaidApproved = false;
+  window.pmStudentPicData = '';
+
+  function previewStudentPic(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxW = 180;
+        const scale = maxW / img.width;
+        canvas.width = maxW;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        window.pmStudentPicData = canvas.toDataURL('image/jpeg', 0.7);
+        document.getElementById('reg-pic-preview').src = window.pmStudentPicData;
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function showAuthMsg(text, isError) {
+    const box = document.getElementById('pm-auth-msg');
+    box.style.display = 'block';
+    box.style.background = isError ? '#fee2e2' : '#dcfce7';
+    box.style.color = isError ? '#991b1b' : '#166534';
+    box.innerHTML = text;
+  }
+
+  function showAuthView(view) {
+    document.getElementById('pm-auth-msg').style.display = 'none';
+    document.getElementById('pm-login-form').style.display = (view === 'login') ? 'block' : 'none';
+    document.getElementById('pm-signup-form').style.display = (view === 'signup') ? 'block' : 'none';
+    document.getElementById('pm-forgot-form').style.display = (view === 'forgot') ? 'block' : 'none';
+  }
+
+  function unlockFreeApp(phone) {
+    localStorage.setItem('pm_student_phone', phone);
+    document.getElementById('pm-auth-box').style.display = 'none';
+    firebase.database().ref('students/' + phone + '/paid').on('value', s => {
+      window.isPmPaidApproved = (s.val() === true);
+    });
+  }
+
+  function pmSignup() {
+    const name = document.getElementById('reg-name').value.trim();
+    const sClass = document.getElementById('reg-class').value;
+    const phone = document.getElementById('reg-phone').value.trim();
+    const pass = document.getElementById('reg-pass').value.trim();
+    const state = document.getElementById('reg-state').value.trim();
+    const district = document.getElementById('reg-district').value.trim();
+
+    if (!name || !sClass || phone.length < 10 || !pass || !state || !district) {
+      return showAuthMsg('⚠️ Photo ko chhodkar baaki sabhi (*) details bharna zaroori hai.', true);
+    }
+    firebase.database().ref('students/' + phone).once('value', snap => {
+      if (snap.exists()) {
+        return showAuthMsg('❌ <b>Already Registered!</b> Yeh mobile number pehle se registered hai. Neeche Sign In karein ya Forgot Password dabayein.', true);
+      }
+      firebase.database().ref('students/' + phone).set({
+        name: name, class: sClass, phone: phone, pass: pass, state: state, district: district,
+        photo: window.pmStudentPicData || '', paid: false, date: new Date().toLocaleDateString()
+      }).then(() => unlockFreeApp(phone));
+    });
+  }
+
+  function pmLogin() {
+    const phone = document.getElementById('pm-phone').value.trim();
+    const pass = document.getElementById('pm-pass').value.trim();
+    if (!phone || !pass) return showAuthMsg('⚠️ Mobile number aur password dalein.', true);
+    firebase.database().ref('students/' + phone).once('value', snap => {
+      if (!snap.exists()) return showAuthMsg('⚠️ Account nahi mila! Pehle Sign Up karein.', true);
+      if (snap.val().pass !== pass) return showAuthMsg('❌ Galat password! Bhool gaye hain toh <b>Forgot Password?</b> par click karein.', true);
+      unlockFreeApp(phone);
+    });
+  }
+
+  function pmForgotPass() {
+    const phone = document.getElementById('fp-phone').value.trim();
+    const name = document.getElementById('fp-name').value.trim().toLowerCase();
+    if (phone.length < 10 || !name) return showAuthMsg('⚠️ Apna 10-digit mobile number aur registered naam dalein.', true);
+    firebase.database().ref('students/' + phone).once('value', snap => {
+      if (!snap.exists()) return showAuthMsg('❌ Is mobile number se koi account nahi bana hai.', true);
+      const u = snap.val();
+      if (u.name.trim().toLowerCase() !== name) {
+        return showAuthMsg('❌ Naam match nahi ho raha hai! Wahi naam dalein jo registration mein likha tha.', true);
+      }
+      showAuthMsg('✅ Aapka Password hai: <b style="font-size:16px;">' + u.pass + '</b><br>Ab wapas jaakar Sign In karein.', false);
+    });
+  }
+
+  document.addEventListener('click', function(e) {
+    const target = e.target.closest('[data-paid="true"], .paid-item');
+    if (target && !window.isPmPaidApproved) {
+      e.preventDefault();
+      e.stopPropagation();
+      document.getElementById('pm-paid-lock').style.display = 'flex';
+    }
+  }, true);
+
+  (function checkSavedStudent() {
+    const saved = localStorage.getItem('pm_student_phone');
+    if (!saved) return;
+    firebase.database().ref('students/' + saved).once('value', snap => {
+      if (snap.exists()) unlockFreeApp(saved);
+      else localStorage.removeItem('pm_student_phone');
+    });
+  })();
+</script>
 </body>
 </html>
