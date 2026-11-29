@@ -624,5 +624,45 @@
     });
   })();
 </script>
+    <!-- Paid Batch Options Popup (Live Class + Recorded Videos) -->
+<div id="pm-paid-menu" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.85);z-index:99997;align-items:center;justify-content:center;padding:16px;font-family:sans-serif;">
+  <div style="background:#fff;width:100%;max-width:350px;border-radius:16px;padding:22px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.3);">
+    <h3 style="margin:0 0 6px;color:#1e3a8a;">🎓 Paid Crash Course Batch</h3>
+    <p style="margin:0 0 16px;font-size:13px;color:#64748b;">Apna option chunein (₹300/month Batch)</p>
+
+    <button onclick="openPaidLink('live')" style="width:100%;padding:12px;margin-bottom:10px;background:#dc2626;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;">
+      🔴 Live Class Join Karein
+    </button>
+
+    <button onclick="openPaidLink('recorded')" style="width:100%;padding:12px;margin-bottom:14px;background:#1e3a8a;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;">
+      ▶️ Recorded Videos Dekhein
+    </button>
+
+    <button onclick="document.getElementById('pm-paid-menu').style.display='none'" style="width:100%;padding:9px;background:#e2e8f0;color:#334155;border:none;border-radius:8px;font-size:13px;font-weight:bold;">
+      Band Karein
+    </button>
+  </div>
+</div>
+
+<script>
+  window.pmPaidLinks = { live: '', recorded: '' };
+  firebase.database().ref('paid_batch_links').on('value', snap => {
+    if (snap.exists()) window.pmPaidLinks = snap.val();
+  });
+
+  function openPaidBatchMenu() {
+    if (!window.isPmPaidApproved) {
+      document.getElementById('pm-paid-lock').style.display = 'flex';
+      return;
+    }
+    document.getElementById('pm-paid-menu').style.display = 'flex';
+  }
+
+  function openPaidLink(type) {
+    const url = (type === 'live') ? window.pmPaidLinks.live : window.pmPaidLinks.recorded;
+    if (!url) return alert('Abhi Pankaj Sir ne ' + (type === 'live' ? 'Live Class' : 'Recorded Video') + ' ka link update nahi kiya hai!');
+    window.location.href = url;
+  }
+</script>
 </body>
 </html>
