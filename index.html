@@ -664,5 +664,19 @@
     window.location.href = url;
   }
 </script>
+    <script>
+  // Paid Batch card/button ko automatic Live & Recorded menu se jodne ke liye
+  document.addEventListener('click', function(e) {
+    const el = e.target.closest('button, a, div, .card, .paid-item, [data-paid="true"]');
+    if (!el) return;
+    const txt = (el.innerText || '').toLowerCase();
+    // Agar button/card par "paid batch" ya "crash course" likha hai (lekin popup ke andar nahi)
+    if ((txt.includes('paid batch') || txt.includes('crash course')) && !el.closest('#pm-paid-menu') && !el.closest('#pm-paid-lock')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openPaidBatchMenu();
+    }
+  }, true);
+                            </script>
 </body>
 </html>
